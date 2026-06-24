@@ -2,699 +2,1738 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>หลักสูตรนโยบายสาธารณะและนวัตกรรมดิจิทัล</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Public Policy with AI — NUS</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+:root{--p:#7c3aed;--pd:#4c1d95;--pl:#f5f3ff;--bg:#f8f7ff;--sb:#1e1b4b}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#f0f4f8;--white:#fff;--r:16px;
-  --teal:#1a9e6e;--teal-light:#e6f7f1;
-  --blue:#1d4ed8;--blue-light:#dbeafe;
-  --pink:#be185d;--pink-light:#fce7f3;
-  --green:#065f46;--green-light:#d1fae5;
-  --yellow:#b45309;--yellow-light:#fef9c3;
-  --purple:#7c3aed;--purple-light:rgba(124,58,237,.2);
-  --text:#111827;--muted:#6b7280;--border:#e5e7eb;
-  --sidebar:72px;--bot-nav:64px;
+body{font-family:'Prompt',sans-serif;background:var(--bg);color:var(--sb);display:flex;min-height:100vh;font-size:15px}
+
+.sidebar{width:268px;min-width:268px;background:var(--sb);color:#e0e7ff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.sb-hdr{padding:14px 14px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.sb-title{font-size:.95rem;font-weight:700;color:#c4b5fd}
+.sb-sub{font-size:.68rem;color:#818cf8;margin-top:2px}
+.pb-wrap{height:3px;background:rgba(255,255,255,.15);border-radius:2px;margin-top:7px}
+.pb-fill{height:3px;background:#c4b5fd;border-radius:2px;transition:width .3s}
+.wk-list{list-style:none;padding:4px 0}
+.week-item{display:flex;align-items:center;gap:5px;padding:6px 10px;cursor:pointer;border-left:3px solid transparent;transition:background .15s}
+.week-item:hover{background:rgba(255,255,255,.06)}
+.week-item.active{background:rgba(167,139,250,.15);border-left-color:var(--p)}
+.week-item.visited .week-name{opacity:.65}
+.week-num{background:rgba(124,58,237,.4);color:#c4b5fd;border-radius:3px;font-size:.62rem;font-weight:600;padding:1px 4px;min-width:22px;text-align:center;flex-shrink:0}
+.week-name{font-size:.73rem;flex:1;line-height:1.3}
+.vid-badge{background:var(--p);color:#fff;border-radius:8px;font-size:.58rem;padding:1px 4px;flex-shrink:0}
+.quiz-dot{font-size:.65rem;flex-shrink:0}
+
+.main{flex:1;padding:26px 30px;overflow-x:hidden}
+.welcome{background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;border-radius:14px;padding:28px;margin-bottom:22px}
+.welcome h1{font-size:1.6rem;font-weight:700;margin-bottom:8px}
+.welcome p{opacity:.85;font-size:.88rem;line-height:1.6}
+.stats{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.stat{background:rgba(255,255,255,.15);border-radius:7px;padding:6px 12px;font-size:.78rem}
+
+.week-hd{font-size:1.35rem;font-weight:700;color:var(--pd);margin-bottom:16px;padding-bottom:9px;border-bottom:2px solid #ede9fe}
+
+/* Thai summary */
+.thai-sum{background:linear-gradient(135deg,#fef3c7,#fef9c3);border-radius:12px;padding:16px 20px;margin-bottom:16px;border-left:4px solid #f59e0b}
+.thai-sum-lbl{font-size:.75rem;font-weight:700;color:#92400e;margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.thai-sum p{font-size:.88rem;line-height:1.75;color:#451a03}
+
+/* Intro */
+.intro-card{background:#fff;border-radius:12px;padding:18px 22px;margin-bottom:16px;border-left:4px solid var(--p);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.intro-lbl{font-size:.73rem;font-weight:700;color:var(--p);margin-bottom:9px;text-transform:uppercase;letter-spacing:.05em}
+.intro-card p{font-size:.86rem;line-height:1.7;color:#374151;margin-bottom:7px}
+
+/* Extra content (case studies) */
+.extra-card{background:#fffbeb;border-radius:12px;padding:16px 20px;margin-bottom:14px;border-left:4px solid #f59e0b;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.extra-lbl{font-size:.73rem;font-weight:700;color:#92400e;margin-bottom:8px}
+.extra-card p{font-size:.86rem;line-height:1.7;color:#374151;margin-bottom:5px}
+
+/* Unit */
+.unit-block{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.unit-hd{font-size:.9rem;font-weight:600;color:#5b21b6;margin-bottom:12px;padding-bottom:7px;border-bottom:1px solid #ede9fe}
+.vid-grid{display:flex;flex-direction:column;gap:12px}
+.video-card{background:var(--pl);border:1px solid #ede9fe;border-radius:10px;padding:12px}
+.vid-title{font-size:.83rem;font-weight:500;margin-bottom:3px}
+.vid-dur{font-size:.68rem;color:#9ca3af;background:#e5e7eb;border-radius:4px;padding:1px 4px;margin-left:4px}
+.yt-embed{position:relative;width:100%;aspect-ratio:16/9;margin:8px 0;border-radius:10px;overflow:hidden;background:#000}
+.yt-embed iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none}
+.no-yt{background:#f3f4f6;border-radius:8px;padding:14px;text-align:center;color:#9ca3af;font-size:.83rem;margin:8px 0}
+
+/* PDF links */
+.pdf-link{display:inline-block;margin-top:7px;font-size:.78rem;color:#059669;font-weight:500;text-decoration:none;background:#d1fae5;padding:4px 10px;border-radius:6px;border:1px solid #6ee7b7}
+.pdf-link:hover{background:#a7f3d0}
+.extra-pdf-link{display:block;font-size:.85rem;color:#92400e;font-weight:500;text-decoration:none;padding:2px 0}
+.extra-pdf-link:hover{text-decoration:underline}
+/* Lesson text inline */
+.lesson-txt{background:#f0fdf4;border-radius:8px;padding:10px 14px;margin-top:9px;border-left:3px solid #22c55e}
+.lesson-lbl{font-size:.7rem;font-weight:700;color:#15803d;margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em}
+.lesson-txt p{font-size:.8rem;line-height:1.65;color:#374151;margin-bottom:5px}
+.lesson-txt p:last-child{margin-bottom:0}
+
+/* Resources */
+.res-block{background:#fefce8}
+.res-item{margin-bottom:10px}
+.res-link{font-size:.8rem;color:var(--p);text-decoration:none;font-weight:500}
+.res-link:hover{text-decoration:underline}
+
+/* Quiz */
+.quiz-block{background:#fff;border-radius:12px;padding:20px;margin-top:16px;border-top:3px solid var(--p);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.quiz-heading{font-size:.95rem;font-weight:600;color:var(--pd);margin-bottom:16px}
+.quiz-q{margin-bottom:16px}
+.quiz-q-text{font-size:.87rem;font-weight:500;margin-bottom:9px;line-height:1.5}
+.quiz-opts{display:flex;flex-direction:column;gap:6px}
+.quiz-opt{display:flex;align-items:flex-start;gap:7px;font-size:.83rem;padding:7px 11px;border-radius:7px;border:1px solid #e5e7eb;background:#f9fafb;cursor:pointer;line-height:1.4;transition:all .15s}
+.quiz-opt:hover{border-color:var(--p);background:var(--pl)}
+.quiz-opt input{margin-top:2px;accent-color:var(--p);flex-shrink:0}
+.quiz-opt.correct{background:#d1fae5;border-color:#059669;font-weight:500}
+.quiz-opt.wrong{background:#fee2e2;border-color:#dc2626}
+.quiz-opt.locked{pointer-events:none}
+.quiz-actions{margin-top:14px;display:flex;gap:8px}
+.btn-submit{background:var(--p);color:#fff;border:none;padding:8px 18px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:.84rem;font-weight:500}
+.btn-submit:hover{background:#6d28d9}
+.btn-reset{background:#f3f4f6;color:#374151;border:1px solid #d1d5db;padding:8px 18px;border-radius:8px;cursor:pointer;font-family:inherit;font-size:.84rem}
+.quiz-result{margin-top:11px;padding:9px 13px;border-radius:8px;font-size:.87rem;font-weight:500}
+.quiz-result.pass{background:#d1fae5;color:#065f46}
+.quiz-result.fail{background:#fef3c7;color:#92400e}
+.quiz-result.hidden{display:none}
+
+footer{text-align:center;padding:18px;font-size:.73rem;color:#9ca3af;border-top:1px solid #e5e7eb;margin-top:28px}
+
+.hamburger{display:none;position:fixed;top:10px;left:10px;z-index:200;background:var(--sb);border:none;color:#e0e7ff;padding:7px 9px;border-radius:6px;cursor:pointer;font-size:1rem}
+@media(max-width:720px){
+  .sidebar{position:fixed;left:-270px;z-index:100;transition:left .25s;height:100vh}
+  .sidebar.open{left:0}
+  .main{padding:14px}
+  .vid-grid{grid-template-columns:1fr}
+  .hamburger{display:flex}
 }
-body{font-family:'Prompt',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
-
-/* ─── MAIN ─── */
-.main{width:100%;min-height:100vh}
-
-/* ─── VIEWS ─── */
-.view{display:none;padding:2.4rem 1.5rem 4rem;max-width:960px;margin:0 auto}
-.view.active{display:block}
-
-/* ─── HOME ─── */
-.greeting{font-size:1.75rem;font-weight:700;margin-bottom:.3rem;color:var(--text)}
-.greeting-sub{font-size:.88rem;color:var(--muted);margin-bottom:2rem}
-
-/* ─── HERO ─── */
-.hero-wrap{width:100%;background:#0f0f1a;margin-bottom:2rem}
-.hero{max-width:1000px;margin:0 auto;padding:3.5rem 1.5rem 3rem;position:relative}
-.hero-spark{position:absolute;pointer-events:none;z-index:0}
-/* h1 drives everything — bubbles use em so they scale with text */
-.hero-h1{font-size:clamp(3rem,8.5vw,6.8rem);font-weight:700;line-height:1.2;margin-bottom:1rem;position:relative;z-index:1}
-.hero-row{display:flex;align-items:center;flex-wrap:nowrap;gap:.3em;margin-bottom:.15em}
-/* base bubble */
-.hb{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;vertical-align:middle;flex-shrink:0}
-/* green circle — arrow icon */
-.hb-green{width:.82em;height:.82em;background:#a3e635}
-/* gradient blob — like the blue circle in ref */
-.hb-grad{width:.75em;height:.75em;background:linear-gradient(135deg,#7c3aed 0%,#3b82f6 55%,#06b6d4 100%)}
-/* small teal person circle */
-.hb-teal{width:.55em;height:.55em;background:#1a9e6e;flex-shrink:0}
-/* pill toggle */
-.hb-pill{width:1.5em;height:.7em;background:#1a1a2e;border:2px solid rgba(255,255,255,.18);border-radius:99px;display:inline-flex;align-items:center;padding:0 .12em;gap:.1em;flex-shrink:0}
-.hb-pill-dot{width:.38em;height:.38em;border-radius:50%;background:#a3e635;box-shadow:0 0 5px #a3e635;flex-shrink:0}
-.hb-pill-ring{width:.32em;height:.32em;border-radius:50%;border:1.5px solid rgba(255,255,255,.25);flex-shrink:0}
-.hw{color:#fff}
-.hpurple{color:#a78bfa;font-style:italic}
-.hlime{color:#a3e635}
-.hero-dash{display:inline-block;width:.28em;border-top:2px dashed rgba(255,255,255,.25);vertical-align:middle;flex-shrink:0}
-.hero-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a3e635;background:rgba(163,230,53,.12);border:1px solid rgba(163,230,53,.3);padding:.28rem .85rem;border-radius:99px;margin-bottom:1.2rem}
-.hero-sub{font-size:.95rem;color:rgba(255,255,255,.55);max-width:500px;line-height:1.75;margin-bottom:1.5rem;position:relative;z-index:1}
-.hero-chips{display:flex;flex-wrap:wrap;gap:.5rem;position:relative;z-index:1}
-.hero-chip{font-size:.72rem;font-weight:600;padding:.32rem .8rem;border-radius:99px;background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.12)}
-@media(max-width:700px){
-  .hero-h1{font-size:clamp(2.2rem,9vw,3.5rem)}
-  .hero-row{gap:.25em}
-}
-@media(max-width:480px){
-  .hero{padding:2rem 1.2rem 2rem}
-  .hero-h1{font-size:2.1rem}
-}
-
-/* card grid */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;width:100%}
-
-/* ── Tablet ── */
-@media(max-width:900px){
-  .grid{grid-template-columns:repeat(2,1fr)}
-  .view{padding:2rem 1.8rem 3rem}
-  .greeting{font-size:1.5rem}
-}
-
-/* ── Mobile ── */
-@media(max-width:600px){
-  .view{padding:1.4rem 1rem 2rem}
-  .greeting{font-size:1.25rem}
-  .greeting-sub{font-size:.8rem;margin-bottom:1.4rem}
-  .grid{grid-template-columns:1fr;gap:.85rem}
-  .card{min-height:160px;padding:1.2rem}
-  .view-title{font-size:1.1rem}
-  .content-card{padding:1.3rem}
-  .content-text{font-size:.87rem}
-  .quiz-card{padding:1.3rem}
-  .quiz-card .qtext{font-size:.9rem}
-  .qopt{font-size:.84rem;padding:.55rem .85rem}
-  .content-actions{flex-direction:column}
-  .btn-quiz,.btn-done2{width:100%}
-  .quiz-nav{flex-direction:column}
-  .btn-next,.btn-back2{width:100%;text-align:center}
-  .quiz-done-btns{flex-direction:column;gap:.6rem}
-  .quiz-done-btns button{width:100%}
-}
-
-.card{background:var(--white);border-radius:var(--r);padding:1.5rem 1.5rem 1.2rem;cursor:pointer;position:relative;transition:transform .15s,box-shadow .15s;border:1.5px solid var(--border);display:flex;flex-direction:column;min-height:220px;overflow:hidden}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.10);border-color:#d1d5db}
-.card.done-card{border-color:#6ee7b7}
-
-.card-num{font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:.4rem;color:var(--muted)}
-.card-title{font-size:.97rem;font-weight:700;line-height:1.45;margin-bottom:.35rem}
-.card-desc{font-size:.78rem;color:var(--muted);line-height:1.5;flex:1}
-
-.card-illus{position:absolute;bottom:0;right:0;width:110px;height:90px;pointer-events:none;opacity:.18}
-.card:hover .card-illus{opacity:.28;transition:opacity .2s}
-
-.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:.9rem;position:relative;z-index:1}
-.card-badge{font-size:.68rem;font-weight:600;padding:.2rem .55rem;border-radius:99px}
-.badge-done2{background:#d1fae5;color:#065f46}
-.card-arrow{width:30px;height:30px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:1rem;transition:transform .15s;color:var(--text)}
-.card:hover .card-arrow{transform:translateX(3px)}
-
-/* ─── CONTENT VIEW ─── */
-.view-header{display:flex;align-items:center;gap:.8rem;margin-bottom:1.8rem}
-.back-btn{width:36px;height:36px;border-radius:50%;background:var(--white);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .15s;flex-shrink:0}
-.back-btn:hover{background:var(--text);color:#fff;border-color:var(--text)}
-.view-title{font-size:1.35rem;font-weight:700}
-.view-sub{font-size:.8rem;color:var(--muted)}
-
-.content-card{background:var(--white);border-radius:var(--r);padding:2rem;max-width:760px;border:1px solid var(--border)}
-.content-card .content-text{font-size:.9rem;line-height:1.85;color:#374151}
-.content-text p{margin-bottom:.75rem}
-.content-text ul,.content-text ol{padding-left:1.4rem;margin-bottom:.75rem}
-.content-text li{margin-bottom:.4rem}
-.content-text strong{font-weight:600;color:#111}
-.content-text em{font-style:italic;color:#6b7280}
-.content-text blockquote{border-left:3px solid #f59e0b;padding:.7rem 1.1rem;background:#fef9c3;border-radius:0 10px 10px 0;margin:1rem 0;font-style:italic;color:#78350f;font-size:.88rem}
-.content-text table{width:100%;border-collapse:collapse;font-size:.83rem;margin:.6rem 0;border-radius:8px;overflow:hidden}
-.content-text th{background:#dbeafe;color:#1e3a8a;padding:.45rem .7rem;text-align:left;border:1px solid #bfdbfe}
-.content-text td{padding:.4rem .7rem;border:1px solid #e5e7eb;color:#374151}
-.content-text tr:nth-child(even) td{background:#f9fafb}
-.tags-row{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--border)}
-.ctag{background:var(--blue-light);color:var(--blue);font-size:.72rem;font-weight:600;padding:.22rem .65rem;border-radius:6px}
-
-.content-actions{display:flex;gap:.8rem;margin-top:1.5rem;max-width:760px}
-.btn-quiz{flex:1;padding:.75rem;background:var(--teal);color:#fff;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Prompt',sans-serif;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:background .15s}
-.btn-quiz:hover{background:#15815a}
-.btn-done2{padding:.75rem 1.2rem;background:var(--green-light);color:var(--green);border:none;border-radius:10px;font-size:.88rem;font-weight:700;cursor:pointer;font-family:'Prompt',sans-serif;transition:background .15s}
-.btn-done2:hover{background:#a7f3d0}
-.btn-done2.active{background:#6ee7b7}
-
-/* ─── QUIZ VIEW ─── */
-.quiz-progress{display:flex;align-items:center;gap:.8rem;margin-bottom:1.5rem;max-width:760px}
-.qprog-bar{flex:1;height:6px;background:#f3f4f6;border-radius:99px}
-.qprog-fill{height:6px;border-radius:99px;background:var(--teal);transition:width .3s}
-.qprog-text{font-size:.75rem;color:var(--muted);white-space:nowrap}
-
-.quiz-card{background:var(--white);border-radius:var(--r);padding:1.8rem;max-width:760px;border:1px solid var(--border);margin-bottom:1rem}
-.quiz-card .qnum{font-size:.7rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.6rem}
-.quiz-card .qtext{font-size:.97rem;font-weight:600;line-height:1.5;margin-bottom:1.2rem}
-.qopts{display:flex;flex-direction:column;gap:.45rem}
-.qopt{background:#f9fafb;border:1.5px solid var(--border);border-radius:10px;padding:.65rem 1rem;font-size:.88rem;cursor:pointer;font-family:'Prompt',sans-serif;text-align:left;display:flex;align-items:center;gap:.7rem;transition:all .15s;color:var(--text)}
-.qopt:hover:not(.disabled){border-color:#6ee7b7;background:var(--teal-light)}
-.qopt.correct{background:#d1fae5;border-color:#34d399;color:#065f46}
-.qopt.wrong{background:#fee2e2;border-color:#fca5a5;color:#991b1b}
-.qopt.disabled{cursor:default}
-.qoi{width:28px;height:28px;border-radius:50%;background:var(--border);display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;transition:all .15s}
-.qopt.correct .qoi{background:#34d399;color:#fff}
-.qopt.wrong .qoi{background:#ef4444;color:#fff}
-.qexp{background:#fef9c3;border-left:3px solid #f59e0b;padding:.6rem 1rem;border-radius:0 8px 8px 0;font-size:.84rem;color:#78350f;margin-top:.6rem;display:none}
-.qexp.show{display:block}
-
-.quiz-nav{display:flex;gap:.8rem;max-width:760px;margin-top:1rem}
-.btn-next{flex:1;padding:.75rem;background:var(--text);color:#fff;border:none;border-radius:10px;font-size:.9rem;font-weight:700;cursor:pointer;font-family:'Prompt',sans-serif;transition:background .15s}
-.btn-next:hover{background:#333}
-.btn-back2{padding:.75rem 1.2rem;background:var(--white);color:var(--text);border:1.5px solid var(--border);border-radius:10px;font-size:.88rem;font-weight:600;cursor:pointer;font-family:'Prompt',sans-serif}
-
-/* quiz done */
-.quiz-done{text-align:center;padding:3rem 2rem;background:var(--white);border-radius:var(--r);max-width:760px;border:1px solid var(--border)}
-.quiz-done .score{font-size:3rem;font-weight:700;color:var(--teal);line-height:1}
-.quiz-done .score-label{font-size:.85rem;color:var(--muted);margin:.3rem 0 1.2rem}
-.quiz-done .score-msg{font-size:1rem;font-weight:600;margin-bottom:1.5rem}
-.quiz-done-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
-.quiz-done-btns button{padding:.6rem 1.4rem;border-radius:8px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'Prompt',sans-serif;border:none}
-.btn-retry{background:#f3f4f6;color:var(--text)}
-.btn-home2{background:var(--teal);color:#fff}
 </style>
 </head>
 <body>
-
-<!-- ─── MAIN ─── -->
-<main class="main">
-
-  <!-- HERO (full width, outside view) -->
-  <div class="hero-wrap" id="hero-wrap">
-    <div class="hero">
-
-      <!-- sparkle decorations -->
-      <svg class="hero-spark" style="top:22px;right:10%;opacity:.55" width="26" height="26" viewBox="0 0 26 26"><path d="M13 2v5M13 19v5M2 13h5M19 13h5M5.05 5.05l3.54 3.54M17.41 17.41l3.54 3.54M5.05 20.95l3.54-3.54M17.41 8.59l3.54-3.54" stroke="#a3e635" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <svg class="hero-spark" style="top:80px;right:5%;opacity:.35" width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v3M7 10v3M1 7h3M10 7h3M2.93 2.93l2.12 2.12M9.95 9.95l2.12 2.12M2.93 11.07l2.12-2.12M9.95 4.05l2.12-2.12" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <svg class="hero-spark" style="bottom:50px;right:8%;opacity:.3" width="18" height="18" viewBox="0 0 18 18"><path d="M9 2v3.5M9 12.5V16M2 9h3.5M12.5 9H16" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/></svg>
-      <svg class="hero-spark" style="bottom:28px;left:60%;opacity:.4" width="20" height="20" viewBox="0 0 20 20"><path d="M10 2v4M10 14v4M2 10h4M14 10h4M4.34 4.34l2.83 2.83M12.83 12.83l2.83 2.83M4.34 15.66l2.83-2.83M12.83 7.17l2.83-2.83" stroke="#a3e635" stroke-width="2" stroke-linecap="round"/></svg>
-      <svg class="hero-spark" style="top:45%;left:5%;opacity:.25" width="12" height="12" viewBox="0 0 12 12"><path d="M6 1v2.5M6 8.5V11M1 6h2.5M8.5 6H11" stroke="#1a9e6e" stroke-width="1.8" stroke-linecap="round"/></svg>
-
-      <div class="hero-tag">หลักสูตร · 6 บทเรียน</div>
-
-      <h1 class="hero-h1">
-        <!-- Row 1: Public  [→ green]  [gradient blob]  Policy -->
-        <div class="hero-row">
-          <span class="hw">Public</span>
-          <span class="hb hb-green">
-            <svg width="48%" height="48%" viewBox="0 0 20 20" fill="none"><path d="M3 10h14M10 3l7 7-7 7" stroke="#0a0a14" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </span>
-          <span class="hb hb-grad"></span>
-          <span class="hw">Policy</span>
-        </div>
-        <!-- Row 2: [pill]  —  with  [teal dot]  AI. -->
-        <div class="hero-row">
-          <span class="hb hb-pill">
-            <span class="hb-pill-dot"></span>
-            <span class="hb-pill-ring"></span>
-          </span>
-          <span class="hero-dash"></span>
-          <span class="hpurple">with</span>
-          <span class="hb hb-teal"></span>
-          <span class="hlime">AI.</span>
-        </div>
-      </h1>
-
-      <p class="hero-sub">จากทฤษฎีสู่การปฏิบัติระดับสากล — เรียนรู้เครื่องมือและกรอบคิดที่นักนโยบายมืออาชีพใช้จริง</p>
-      <div class="hero-chips">
-        <span class="hero-chip">🏛️ รากฐานนโยบาย</span>
-        <span class="hero-chip">⚙️ เครื่องมือ NATO</span>
-        <span class="hero-chip">🌆 Smart Cities</span>
-        <span class="hero-chip">📊 การประเมินผล</span>
-      </div>
+<button class="hamburger" onclick="document.querySelector('.sidebar').classList.toggle('open')">☰</button>
+<nav class="sidebar">
+  <div class="sb-hdr">
+    <div class="sb-title">Public Policy with AI</div>
+    <div class="sb-sub">NUS · 35 โมดูล · 94 วิดีโอ</div>
+    <div class="pb-wrap"><div class="pb-fill" id="pb" style="width:0%"></div></div>
+  </div>
+  <ul class="wk-list"><li class="week-item" id="si-w0" onclick="showWeek('w0')"><span class="week-num">01</span><span class="week-name">Programme Orientation – Part A</span></li>
+<li class="week-item" id="si-w1" onclick="showWeek('w1')"><span class="week-num">02</span><span class="week-name">Programme Orientation – Part B</span><span class="vid-badge">1</span></li>
+<li class="week-item" id="si-w2" onclick="showWeek('w2')"><span class="week-num">03</span><span class="week-name">Programme Agreement</span></li>
+<li class="week-item" id="si-w3" onclick="showWeek('w3')"><span class="week-num">04</span><span class="week-name">Getting Started</span></li>
+<li class="week-item" id="si-w4" onclick="showWeek('w4')"><span class="week-num">05</span><span class="week-name">Programme Completion Requirements</span></li>
+<li class="week-item" id="si-w5" onclick="showWeek('w5')"><span class="week-num">06</span><span class="week-name">Week 1 Foundation of Public Policy</span><span class="vid-badge">9</span><span class="quiz-dot" title="มีแบบทดสอบ">🧠</span></li>
+<li class="week-item" id="si-w6" onclick="showWeek('w6')"><span class="week-num">07</span><span class="week-name">Week 1 Case Study Assignment</span></li>
+<li class="week-item" id="si-w7" onclick="showWeek('w7')"><span class="week-num">08</span><span class="week-name">Week 1 Required Case Study Assignment Solution</span></li>
+<li class="week-item" id="si-w8" onclick="showWeek('w8')"><span class="week-num">09</span><span class="week-name">Week 2 Challenges for Public Policy in the 21st Century</span><span class="vid-badge">10</span><span class="quiz-dot" title="มีแบบทดสอบ">🧠</span></li>
+<li class="week-item" id="si-w9" onclick="showWeek('w9')"><span class="week-num">10</span><span class="week-name">Week 2 Case Study Assignment</span></li>
+<li class="week-item" id="si-w10" onclick="showWeek('w10')"><span class="week-num">11</span><span class="week-name">Week 2 Required Case Study Assignment Solution</span></li>
+<li class="week-item" id="si-w11" onclick="showWeek('w11')"><span class="week-num">12</span><span class="week-name">Week 3 Fundamentals of AI and Gen AI</span></li>
+<li class="week-item" id="si-w12" onclick="showWeek('w12')"><span class="week-num">13</span><span class="week-name">Week 4 Public Policy Processes</span><span class="vid-badge">11</span><span class="quiz-dot" title="มีแบบทดสอบ">🧠</span></li>
+<li class="week-item" id="si-w13" onclick="showWeek('w13')"><span class="week-num">14</span><span class="week-name">Week 4 Case Study Assignment</span></li>
+<li class="week-item" id="si-w14" onclick="showWeek('w14')"><span class="week-num">15</span><span class="week-name">Week 4 Required Case Study Assignment Solution</span></li>
+<li class="week-item" id="si-w15" onclick="showWeek('w15')"><span class="week-num">16</span><span class="week-name">Week 5 Policy Institutions and Actors</span><span class="vid-badge">8</span><span class="quiz-dot" title="มีแบบทดสอบ">🧠</span></li>
+<li class="week-item" id="si-w16" onclick="showWeek('w16')"><span class="week-num">17</span><span class="week-name">Week 5 Case Study Assignment</span></li>
+<li class="week-item" id="si-w17" onclick="showWeek('w17')"><span class="week-num">18</span><span class="week-name">Week 5 Required Case Study Assignment Solution</span></li>
+<li class="week-item" id="si-w18" onclick="showWeek('w18')"><span class="week-num">19</span><span class="week-name">Week 6 AI and Public Policy</span></li>
+<li class="week-item" id="si-w19" onclick="showWeek('w19')"><span class="week-num">20</span><span class="week-name">Week 7 Assessing and Evaluating Policies</span><span class="vid-badge">15</span><span class="quiz-dot" title="มีแบบทดสอบ">🧠</span></li>
+<li class="week-item" id="si-w20" onclick="showWeek('w20')"><span class="week-num">21</span><span class="week-name">Week 7 Case Study Assignments</span></li>
+<li class="week-item" id="si-w21" onclick="showWeek('w21')"><span class="week-num">22</span><span class="week-name">Week 7 Required Case Study Assignment Solution</span></li>
+<li class="week-item" id="si-w22" onclick="showWeek('w22')"><span class="week-num">23</span><span class="week-name">Week 8 AI and Policy Evaluation</span></li>
+<li class="week-item" id="si-w23" onclick="showWeek('w23')"><span class="week-num">24</span><span class="week-name">Week 9 Policy Communication</span><span class="vid-badge">12</span><span class="quiz-dot" title="มีแบบทดสอบ">🧠</span></li>
+<li class="week-item" id="si-w24" onclick="showWeek('w24')"><span class="week-num">25</span><span class="week-name">Week 9 Case Study Assignment</span></li>
+<li class="week-item" id="si-w25" onclick="showWeek('w25')"><span class="week-num">26</span><span class="week-name">Week 9 Required Case Study Assignment Solution</span></li>
+<li class="week-item" id="si-w26" onclick="showWeek('w26')"><span class="week-num">27</span><span class="week-name">Week 10 Public Policy in the Digital Age</span><span class="vid-badge">11</span><span class="quiz-dot" title="มีแบบทดสอบ">🧠</span></li>
+<li class="week-item" id="si-w27" onclick="showWeek('w27')"><span class="week-num">28</span><span class="week-name">Week 10 Case Study Assignments</span></li>
+<li class="week-item" id="si-w28" onclick="showWeek('w28')"><span class="week-num">29</span><span class="week-name">Week 10 Required Case Study Assignment Solution</span></li>
+<li class="week-item" id="si-w29" onclick="showWeek('w29')"><span class="week-num">30</span><span class="week-name">Week 11 Public policy with AI</span></li>
+<li class="week-item" id="si-w30" onclick="showWeek('w30')"><span class="week-num">31</span><span class="week-name">Week 12 Leadership and Ethics for Public Policy Makers</span><span class="vid-badge">17</span><span class="quiz-dot" title="มีแบบทดสอบ">🧠</span></li>
+<li class="week-item" id="si-w31" onclick="showWeek('w31')"><span class="week-num">32</span><span class="week-name">Week 12 Case Study Assignment</span></li>
+<li class="week-item" id="si-w32" onclick="showWeek('w32')"><span class="week-num">33</span><span class="week-name">Week 12 Required Case Study Assignment Solution</span></li>
+<li class="week-item" id="si-w33" onclick="showWeek('w33')"><span class="week-num">34</span><span class="week-name">Week 13 AI Future, Risks and Governance</span></li>
+<li class="week-item" id="si-w34" onclick="showWeek('w34')"><span class="week-num">35</span><span class="week-name">Week 14 and 15 Capstone Project</span></li></ul>
+</nav>
+<main class="main" id="main">
+  <div id="welcome" class="welcome">
+    <h1>Public Policy with AI</h1>
+    <p>หลักสูตรนโยบายสาธารณะกับ AI<br>Lee Kuan Yew School of Public Policy, NUS<br>เลือกโมดูลจากเมนูซ้ายเพื่อเริ่มเรียน</p>
+    <div class="stats">
+      <div class="stat">📚 35 โมดูล</div>
+      <div class="stat">🎬 94 วิดีโอ</div>
+      <div class="stat">🧠 8 แบบทดสอบ</div>
+      <div class="stat">🇹🇭 สรุปภาษาไทยครบทุกสัปดาห์</div>
     </div>
   </div>
-
-  <!-- HOME VIEW -->
-  <div class="view active" id="view-home">
-    <div class="grid" id="grid"></div>
-  </div>
-
-  <!-- CONTENT VIEW -->
-  <div class="view" id="view-content">
-    <div class="view-header">
-      <button class="back-btn" onclick="showHome()" title="กลับหน้าหลัก">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <div>
-        <div class="view-title" id="ct-title"></div>
-        <div class="view-sub" id="ct-num"></div>
-      </div>
-    </div>
-    <div class="content-card">
-      <div class="content-text" id="ct-body"></div>
-      <div class="tags-row" id="ct-tags"></div>
-    </div>
-    <div class="content-actions">
-      <button class="btn-quiz" id="ct-quiz-btn" onclick="startQuiz()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        ทำควิชท้ายบท (5 ข้อ)
-      </button>
-      <button class="btn-done2" id="ct-done-btn" onclick="markDone()">✓ เสร็จแล้ว</button>
-    </div>
-  </div>
-
-  <!-- QUIZ VIEW -->
-  <div class="view" id="view-quiz">
-    <div class="view-header">
-      <button class="back-btn" onclick="showContent(currentId)" title="กลับเนื้อหา">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <div>
-        <div class="view-title" id="qv-title"></div>
-        <div class="view-sub" id="qv-num"></div>
-      </div>
-    </div>
-    <div class="quiz-progress">
-      <div class="qprog-bar"><div class="qprog-fill" id="qpbar" style="width:0%"></div></div>
-      <div class="qprog-text" id="qprog-text">0 / 5</div>
-    </div>
-    <div id="quiz-area"></div>
-  </div>
-
+  <section id="w0" class="week-sec" style="display:none">
+<h2 class="week-hd">Programme Orientation – Part A</h2>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>Programme Introduction | Programme Structure | Prerequisites | Key Activities | Completion</p>
+<p>Live Sessions | System Requirements | Next Steps | Need Help?</p>
+<p>Welcome to Lee Kuan Yew School of Public Policy Executive Education, National University</p>
+<p>of Singapore’s Public Policy with AI! We are glad to have you in the programme and look forward</p>
+<p>to helping you make policy decisions based on data insights and communicate policy changes</p>
+<p>Here is the programme overview by Professor Woo. Take a moment to go through it.</p>
+<p>This program is designed to provide a deep understanding of public policy foundations while</p>
+<p>integrating advanced insights into the role of AI and generative AI (Gen AI) in policymaking and</p>
+<p>Week 1: Foundations of Public Policy</p>
+<p>The journey begins with an exploration of public policy as a solution to societal challenges. You will</p>
+<p>learn about the goals and objectives of public policy, its interdisciplinary nature, and real-world case</p>
+<p>studies that illustrate how policies are developed and implemented.</p>
+<p>Week 2: Challenges for Public Policy in the 21st Century</p>
+<p>Next, we address the complex “wicked problems” that define today’s world. This week examines</p>
+<p>innovative approaches to problem-solving, the interplay between markets and states, and their</p>
+<p>influence on public policy solutions.</p>
+<p>Week 3: Fundamentals of AI and Generative AI</p>
+<p>Understanding AI is critical in today’s policy landscape. This week covers the basics of AI, machine</p>
+</div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1PnzUZvJwU2LaYW19dyzdztQZq3WPxkaS/view" target="_blank" class="extra-pdf-link">📄 Completion Requirements</a></div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/13HZCECvXVkLqfFAo_PSkqzF2BjXfb3QY/view" target="_blank" class="extra-pdf-link">📄 Frequently Asked Questions (FAQs)</a></div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1EoYU8z3ARNUC-tmtnWsboniQ9nDhQw1A/view" target="_blank" class="extra-pdf-link">📄 Meet the Faculty</a></div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1AVOo8BFIW93xeLj3n6_1eFxNtRAceWoo/view" target="_blank" class="extra-pdf-link">📄 Programme Outline</a></div>
+</section>
+<section id="w1" class="week-sec" style="display:none">
+<h2 class="week-hd">Programme Orientation – Part B</h2>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1g_TcU8zo5jyyc4t7xE1pDgWq0tupeQ0l/view" target="_blank" class="extra-pdf-link">📄 Meet Your Programme Leaders</a></div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1yNY-TBbGpZP-fQ3Sq4IYEHjOBbnxbTnr/view" target="_blank" class="extra-pdf-link">📄 Navigating Canvas</a></div>
+<div class="unit-block"><h3 class="unit-hd">บทนำ</h3><div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Navigating Canvas</div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/iAE5ZLPlrS8" allowfullscreen loading="lazy" title="Navigating Canvas"></iframe></div>
+</div>
+</div></div>
+</section>
+<section id="w2" class="week-sec" style="display:none">
+<h2 class="week-hd">Programme Agreement</h2>
+</section>
+<section id="w3" class="week-sec" style="display:none">
+<h2 class="week-hd">Getting Started</h2>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1lA2tj930vkrmlHJKm-Sj7KdHbodyYpLR/view" target="_blank" class="extra-pdf-link">📄 Required Project Analyse a Public Policy Issue and Craft Policy Recommendations</a></div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1pDBKvuJkdaX3rDygqpeh65S-nBvfuFkH/view" target="_blank" class="extra-pdf-link">📄 Self-Study Activity The Major Economic Crisis in Sri Lanka</a></div>
+</section>
+<section id="w4" class="week-sec" style="display:none">
+<h2 class="week-hd">Programme Completion Requirements</h2>
+</section>
+<section id="w5" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 1 Foundation of Public Policy</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>นโยบายสาธารณะคือชุดของเครื่องมือและการตัดสินใจของรัฐบาลที่มุ่งแก้ไขปัญหาสังคม ศาสตราจารย์ Woo อธิบายองค์ประกอบหลัก ได้แก่ ปัญหา แนวทางแก้ไข ผู้กระทำ และสถาบัน พร้อมยกตัวอย่างบทบาทของนโยบายในช่วง COVID-19 สัปดาห์นี้ยังครอบคลุมเป้าหมายของนโยบาย ธรรมชาติสหวิทยาการของ Policy Science และการใช้ Case Study เป็นเครื่องมือวิเคราะห์</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>In the Foundations of Public Policy module, Professor Woo discusses the major policy problems</p>
+<p>today, explaining goals, objectives and components of public policy. He also examines the</p>
+<p>interdisciplinary nature of public policy. He highlights the crucial role that public policy played during</p>
+<p>the Covid pandemic. In the end, he elaborates on the importance of understanding and learning</p>
+<p>from public policy in the real world.</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Formulate public policies by using a design-centered approach while being sensitive to the</p>
+<p>complex political and societal environment</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Discuss the impact of public policy on society</p>
+<p>2. Describe public policy both as a practical endeavour and analytical framework</p>
+<p>3. Identify different tools for the study of public policy within an interdisciplinary mix of social</p>
+<p>4. Explain the importance of case studies in public policymaking</p>
+<p>Graded activities.png Key activities Self-study activities.png Self-study</p>
+<p>Required Assignment 1.3: Singapore&#x27;s Self-Study Discussion 1.1: Public Policy</p>
+<p>Protection from Online Falsehoods and during the Covid Pandemic</p>
+<p>Manipulation (POFMA) Bill Self-Study Quiz 1.2: Module 1</p>
+<p>All the above activities should be completed All self-study activities are optional for your</p>
+</div>
+<div class="unit-block"><h3 class="unit-hd">บทนำ</h3><div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Foundations of Public Policy Overview <span class="vid-dur">04:06</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/V6CVtGl5-6Q" allowfullscreen loading="lazy" title="Foundations of Public Policy Overview"></iframe></div>
+</div>
+</div></div>
+<div class="unit-block"><h3 class="unit-hd">Unit 1 Public Policy Solutions for Society</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Major Policy Problems Today <span class="vid-dur">02:28</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/2C1D967_ucs" allowfullscreen loading="lazy" title="Major Policy Problems Today"></iframe></div>
+<a href="https://drive.google.com/file/d/14CTFJ7zvcFP-BcadH0lqPjO8JQtqy-ZG/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Debrief Public Policy during the Covid Pandemic <span class="vid-dur">03:44</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/sPr4byahXu4" allowfullscreen loading="lazy" title="Debrief Public Policy during the Covid Pandemic"></iframe></div>
+<a href="https://drive.google.com/file/d/16ZTitxZKHPGFKJZUllICD1pdsXyGIm81/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Components of Public Policy <span class="vid-dur">12:33</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/EpKYvE0kp_A" allowfullscreen loading="lazy" title="Components of Public Policy"></iframe></div>
+<a href="https://drive.google.com/file/d/1375ZW9NE3RlfTFBgkwZ4EPBmjak-Eh3y/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 2 Goals and Objectives of Public Policy</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Goals and Objectives of Public Policy <span class="vid-dur">09:46</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/WClvxaJAzpg" allowfullscreen loading="lazy" title="Goals and Objectives of Public Policy"></iframe></div>
+<a href="https://drive.google.com/file/d/1nykBDNmJtpH-gB5GUJdvPVwV-FfvUx2D/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 3 The Interdisciplinary Nature of Public Policy</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Policy Science as a Field of Study <span class="vid-dur">03:50</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/Ni0d0YdqlLg" allowfullscreen loading="lazy" title="Policy Science as a Field of Study"></iframe></div>
+<a href="https://drive.google.com/file/d/1iwqFa0eSlTiH1YO7otg9y_6Lahf_fXyb/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Policy Issue Areas and Tools <span class="vid-dur">05:15</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/JPRUOvfQQbo" allowfullscreen loading="lazy" title="Policy Issue Areas and Tools"></iframe></div>
+<a href="https://drive.google.com/file/d/1mo7-8q-BVqb-qXt5jUXiX_ADo3SWw1nP/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 4 Case Studies Understanding Public Policy in the Real World</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Case Study Approach in Public Policy <span class="vid-dur">04:46</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/KUd-d71kvmM" allowfullscreen loading="lazy" title="Case Study Approach in Public Policy"></iframe></div>
+<a href="https://drive.google.com/file/d/1PymA4UyMUxWopNbr7Ccv7C2_yh3sYcse/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Foundations of Public Policy Summary <span class="vid-dur">01:48</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/1tcZk1HiTtg" allowfullscreen loading="lazy" title="Foundations of Public Policy Summary"></iframe></div>
+<a href="https://drive.google.com/file/d/1Xtd8AlsNAWQ-hzH_DWWBwZUHLCBKoUn5/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block res-block"><h3 class="unit-hd">📚 แหล่งเรียนรู้เพิ่มเติม</h3>
+<div class="res-item"><a href="https://drive.google.com/file/d/1_ajNDhqGGY8t1v4EeMqVLKMM7LnVKxkb/view" target="_blank" class="res-link">📑 Week 1 Professor Woo&#x27;s Recommendation for Further Learning</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>Dr Woo Jun Jie_Closeup.png Here are some additional resources I</p>
+<p>What is Public Policy? from YouTube</p>
+<p>Paul Cairney (2019), Understanding Public Policy: Theories and</p>
+<p>Issues. London: Bloomsbury</p>
+</div>
+</div>
+<div class="res-item"><a href="https://drive.google.com/file/d/1xpKJ5l8T698PVQwUemwE04PeJbpBdM6-/view" target="_blank" class="res-link">📑 Week 1 Summary and Transcripts</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>This week, you learnt how to:</p>
+<p>Discuss the impact of public policy on society</p>
+<p>Describe public policy both as a practical endeavour and analytical framework</p>
+<p>Identify different tools for the study of public policy within an interdisciplinary mix of social</p>
+<p>Explain the importance of case studies in public policymaking</p>
+<p>Here are some helpful downloads for this week:</p>
+</div>
+</div>
+</div>
+<div class="quiz-block">
+<h3 class="quiz-heading">🧠 แบบทดสอบหลังเรียน</h3>
+<div class="quiz-q"><div class="quiz-q-text">1. Professor Woo อธิบายว่าเป้าหมายหลักของ Public Policy คืออะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w5-0-0"><input type="radio" name="qqw5_0" value="0" onchange="onChoose('w5',0,0,1)"> สร้างกำไรให้รัฐบาล</label>
+<label class="quiz-opt" id="opt-w5-0-1"><input type="radio" name="qqw5_0" value="1" onchange="onChoose('w5',0,1,1)"> แก้ปัญหาสำคัญของสังคม</label>
+<label class="quiz-opt" id="opt-w5-0-2"><input type="radio" name="qqw5_0" value="2" onchange="onChoose('w5',0,2,1)"> ควบคุมพฤติกรรมประชาชน</label>
+<label class="quiz-opt" id="opt-w5-0-3"><input type="radio" name="qqw5_0" value="3" onchange="onChoose('w5',0,3,1)"> เพิ่มอำนาจรัฐบาล</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">2. Public policy คืออะไรตามที่ระบุในวิดีโอที่ 2?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w5-1-0"><input type="radio" name="qqw5_1" value="0" onchange="onChoose('w5',1,0,1)"> กฎหมายของรัฐสภา</label>
+<label class="quiz-opt" id="opt-w5-1-1"><input type="radio" name="qqw5_1" value="1" onchange="onChoose('w5',1,1,1)"> ชุดเครื่องมือหรือการตัดสินใจของรัฐบาลเพื่อบรรลุเป้าหมายนโยบาย</label>
+<label class="quiz-opt" id="opt-w5-1-2"><input type="radio" name="qqw5_1" value="2" onchange="onChoose('w5',1,2,1)"> งบประมาณแผ่นดิน</label>
+<label class="quiz-opt" id="opt-w5-1-3"><input type="radio" name="qqw5_1" value="3" onchange="onChoose('w5',1,3,1)"> คำสั่งของผู้นำ</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">3. Policy formulation ถูกกำกับโดยองค์ประกอบ 4 ด้าน ข้อใดไม่ใช่?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w5-2-0"><input type="radio" name="qqw5_2" value="0" onchange="onChoose('w5',2,0,3)"> policy problems</label>
+<label class="quiz-opt" id="opt-w5-2-1"><input type="radio" name="qqw5_2" value="1" onchange="onChoose('w5',2,1,3)"> policy solutions</label>
+<label class="quiz-opt" id="opt-w5-2-2"><input type="radio" name="qqw5_2" value="2" onchange="onChoose('w5',2,2,3)"> policy actors and institutions</label>
+<label class="quiz-opt" id="opt-w5-2-3"><input type="radio" name="qqw5_2" value="3" onchange="onChoose('w5',2,3,3)"> policy budget</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">4. Case studies มีประโยชน์ต่อ Public Policy อย่างไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w5-3-0"><input type="radio" name="qqw5_3" value="0" onchange="onChoose('w5',3,0,1)"> ลดต้นทุน</label>
+<label class="quiz-opt" id="opt-w5-3-1"><input type="radio" name="qqw5_3" value="1" onchange="onChoose('w5',3,1,1)"> ใช้ข้อมูลประวัติศาสตร์ตัดสินใจเกี่ยวกับอนาคต</label>
+<label class="quiz-opt" id="opt-w5-3-2"><input type="radio" name="qqw5_3" value="2" onchange="onChoose('w5',3,2,1)"> เพิ่มจำนวนนักวิจัย</label>
+<label class="quiz-opt" id="opt-w5-3-3"><input type="radio" name="qqw5_3" value="3" onchange="onChoose('w5',3,3,1)"> ทดแทนทฤษฎี</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">5. Policy Science อยู่ที่จุดตัดของสิ่งใด?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w5-4-0"><input type="radio" name="qqw5_4" value="0" onchange="onChoose('w5',4,0,1)"> กฎหมายและเศรษฐศาสตร์เท่านั้น</label>
+<label class="quiz-opt" id="opt-w5-4-1"><input type="radio" name="qqw5_4" value="1" onchange="onChoose('w5',4,1,1)"> สาขาวิชาหลายด้าน (interdisciplinary)</label>
+<label class="quiz-opt" id="opt-w5-4-2"><input type="radio" name="qqw5_4" value="2" onchange="onChoose('w5',4,2,1)"> วิทยาศาสตร์และเทคโนโลยี</label>
+<label class="quiz-opt" id="opt-w5-4-3"><input type="radio" name="qqw5_4" value="3" onchange="onChoose('w5',4,3,1)"> การเมืองและการทหาร</label>
+</div></div>
+<div class="quiz-result hidden" id="qr-w5"></div>
+<div class="quiz-actions">
+<button class="btn-submit" onclick="submitQuiz('w5')">ส่งคำตอบ</button>
+<button class="btn-reset" onclick="resetQuiz('w5')">เริ่มใหม่</button>
+</div></div>
+</section>
+<section id="w6" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 1 Case Study Assignment</h2>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1D2rMtYWSdB3VALD_95yZ8P5l1zgV__q6/view" target="_blank" class="extra-pdf-link">📄 Required Case Study Assignment 1.3 Singapore&#x27;s Protection from Online Falsehoods and Manipulation (POFMA) Bill</a></div>
+</section>
+<section id="w7" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 1 Required Case Study Assignment Solution</h2>
+</section>
+<section id="w8" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 2 Challenges for Public Policy in the 21st Century</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>ในศตวรรษที่ 21 นโยบายสาธารณะเผชิญกับ &#x27;Wicked Problems&#x27; ซึ่งเป็นปัญหาซับซ้อนที่ไม่มีคำตอบชัดเจน เช่น การเปลี่ยนแปลงสภาพภูมิอากาศและความเหลื่อมล้ำ สัปดาห์นี้อธิบายลักษณะของ Wicked Problems วิธีรับมือ เครื่องมือนโยบายหลัก และบทบาทของรัฐผ่าน East Asian Developmental State Model</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>In the Challenges for Public Policy in the 21st Century module, Professor Woo discusses the</p>
+<p>wicked problems of 21st century. He goes on to explain different policy solutions and tools. Finally,</p>
+<p>he discusses the roles of the government and private sector in public policy.</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Analyse challenges and ethics involved in creating public policies, along with the effects of</p>
+<p>digitalisation and technology on the policy processes</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Describe various characteristics of a wicked problem</p>
+<p>2. Discuss ways to address wicked problems</p>
+<p>3. Explain the impact of economic and political dynamics on public policy processes</p>
+<p>4. Apply policy instruments to real-world policy problems</p>
+<p>Graded activities.png Key activities Self-study activities.png Self-study</p>
+<p>Required Case Study Assignment 2.7: A Self-Study Poll 2.1: Wicked or not?</p>
+<p>Plastic Packaging Tax in the UK Self-Study Discussion 2.2: Wicked</p>
+<p>Problems and Policy Domains</p>
+<p>Self-Study Discussion 2.3: Emerging</p>
+<p>Problems: Will They Become Wicked?</p>
+<p>Self-Study Discussion 2.4: Wicked Problem</p>
+</div>
+<div class="unit-block"><h3 class="unit-hd">บทนำ</h3><div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Challenges for Public Policy in the 21st Century Overview <span class="vid-dur">02:24</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/nwdiGlVFLo0" allowfullscreen loading="lazy" title="Challenges for Public Policy in the 21st Century Overview"></iframe></div>
+</div>
+</div></div>
+<div class="unit-block"><h3 class="unit-hd">Unit 1 Wicked Problems in Public Policy</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Primary Characteristics of a Wicked Problem <span class="vid-dur">06:50</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/SGuIl4rLkGs" allowfullscreen loading="lazy" title="Primary Characteristics of a Wicked Problem"></iframe></div>
+<a href="https://drive.google.com/file/d/1pJYJb-XOKb7IFdFnbFAOs4RTLxbu55YQ/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ What Turns Policy Problems Wicked <span class="vid-dur">03:36</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/gzVy135eGf8" allowfullscreen loading="lazy" title="What Turns Policy Problems Wicked"></iframe></div>
+<a href="https://drive.google.com/file/d/1ihtH5iI5pbN6418yfEC06FiFCWqOwcHZ/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Addressing Wicked Problems <span class="vid-dur">06:00</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/80pAmX_3eYw" allowfullscreen loading="lazy" title="Addressing Wicked Problems"></iframe></div>
+<a href="https://drive.google.com/file/d/19OjgHQ7mHaTR--slXuLO1tdjhRIchTRr/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 2 Understanding Policy Solutions</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Introduction to Policy Solutions <span class="vid-dur">01:21</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/YNTTzMGVQ3g" allowfullscreen loading="lazy" title="Introduction to Policy Solutions"></iframe></div>
+<a href="https://drive.google.com/file/d/1n1lV-R9Shg-_m-pGRj4j9DrKKb1zod0s/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Policy Solutions <span class="vid-dur">08:00</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/-x-yR21edOM" allowfullscreen loading="lazy" title="Policy Solutions"></iframe></div>
+<a href="https://drive.google.com/file/d/1oTsuw5bG2bVXOS3K-Vo0y8JG1I0M8_I2/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 3 Markets, States and Public Policy</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Challenges for Public Policy in the 21st Century Summary <span class="vid-dur">02:18</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/sQpYpLJEAgQ" allowfullscreen loading="lazy" title="Challenges for Public Policy in the 21st Century Summary"></iframe></div>
+<a href="https://drive.google.com/file/d/1F7ffl0L9okMdD-nRQFjAAsVccA8MnAPh/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Key Policy Tools <span class="vid-dur">04:02</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/hVv5x8sGTkQ" allowfullscreen loading="lazy" title="Key Policy Tools"></iframe></div>
+<a href="https://drive.google.com/file/d/1T1Qv8bjALCj9h03ZbmBW1ztqE06C8mrx/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ The East Asian Developmental State Model <span class="vid-dur">06:11</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/nqN89E4VSKg" allowfullscreen loading="lazy" title="The East Asian Developmental State Model"></iframe></div>
+<a href="https://drive.google.com/file/d/1mAvxg4ct2kIS0Y5lxAH2JWQQir_jUr7f/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Policy Roles of the Government and Private Sector <span class="vid-dur">11:12</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/GVvXCmGJrNk" allowfullscreen loading="lazy" title="Policy Roles of the Government and Private Sector"></iframe></div>
+<a href="https://drive.google.com/file/d/1GUTvlQOnvZTo67N2EtjpwGHewepra0RD/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block res-block"><h3 class="unit-hd">📚 แหล่งเรียนรู้เพิ่มเติม</h3>
+<div class="res-item"><a href="https://drive.google.com/file/d/1pHGmbjQh3j3MrSTRBiw18UvNLjZXf2f8/view" target="_blank" class="res-link">📑 Week 2 Professor Woo&#x27;s Recommendation for Further Learning</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>Dr Woo Jun Jie_Closeup.png Here are some additional resources I</p>
+<p>Radical Uncertainty by John Kay Mervyn King</p>
+<p>Antiifragile by Nassim Nicholas Taleb</p>
+<p>Japan Who Governs by Chalmers Johnson</p>
+<p>A Public Role for the Private Sector by Virginia Haufler</p>
+<p>Commanding Heights: The Battle of Ideas- Episode by Daniel Yergin</p>
+</div>
+</div>
+<div class="res-item"><a href="https://drive.google.com/file/d/189lrsjPnslgBlNUe3LkiZMDhb9lfrxGF/view" target="_blank" class="res-link">📑 Week 2 Summary and Video Transcripts</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>This week, you learnt how to:</p>
+<p>Describe various characteristics of a wicked problem</p>
+<p>Discuss ways to address wicked problems</p>
+<p>Explain the impact of economic and political dynamics on public policy processes</p>
+<p>Apply policy instruments to real-world policy problems</p>
+<p>Here are some helpful downloads for this week:</p>
+</div>
+</div>
+</div>
+<div class="quiz-block">
+<h3 class="quiz-heading">🧠 แบบทดสอบหลังเรียน</h3>
+<div class="quiz-q"><div class="quiz-q-text">1. Wicked Problems แตกต่างจากปัญหาทั่วไปอย่างไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w8-0-0"><input type="radio" name="qqw8_0" value="0" onchange="onChoose('w8',0,0,1)"> แก้ได้เร็วกว่า</label>
+<label class="quiz-opt" id="opt-w8-0-1"><input type="radio" name="qqw8_0" value="1" onchange="onChoose('w8',0,1,1)"> ไม่มีคำตอบที่ถูกผิดชัดเจน มีผลกระทบหลายมิติ</label>
+<label class="quiz-opt" id="opt-w8-0-2"><input type="radio" name="qqw8_0" value="2" onchange="onChoose('w8',0,2,1)"> เกิดเฉพาะในประเทศยากจน</label>
+<label class="quiz-opt" id="opt-w8-0-3"><input type="radio" name="qqw8_0" value="3" onchange="onChoose('w8',0,3,1)"> ต้องใช้เงินจำนวนมาก</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">2. ลักษณะสำคัญของ Wicked Problem ข้อใดถูกต้อง?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w8-1-0"><input type="radio" name="qqw8_1" value="0" onchange="onChoose('w8',1,0,2)"> มีวิธีแก้ที่ชัดเจน</label>
+<label class="quiz-opt" id="opt-w8-1-1"><input type="radio" name="qqw8_1" value="1" onchange="onChoose('w8',1,1,2)"> สามารถกำหนดขอบเขตได้ชัด</label>
+<label class="quiz-opt" id="opt-w8-1-2"><input type="radio" name="qqw8_1" value="2" onchange="onChoose('w8',1,2,2)"> การแก้ปัญหาหนึ่งอาจสร้างปัญหาใหม่</label>
+<label class="quiz-opt" id="opt-w8-1-3"><input type="radio" name="qqw8_1" value="3" onchange="onChoose('w8',1,3,2)"> ทดสอบได้อย่างอิสระ</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">3. East Asian Developmental State Model เน้นบทบาทใด?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w8-2-0"><input type="radio" name="qqw8_2" value="0" onchange="onChoose('w8',2,0,1)"> ปล่อยตลาดเสรี 100%</label>
+<label class="quiz-opt" id="opt-w8-2-1"><input type="radio" name="qqw8_2" value="1" onchange="onChoose('w8',2,1,1)"> รัฐนำการพัฒนาอุตสาหกรรมเชิงรุก</label>
+<label class="quiz-opt" id="opt-w8-2-2"><input type="radio" name="qqw8_2" value="2" onchange="onChoose('w8',2,2,1)"> พึ่งพาความช่วยเหลือต่างชาติ</label>
+<label class="quiz-opt" id="opt-w8-2-3"><input type="radio" name="qqw8_2" value="3" onchange="onChoose('w8',2,3,1)"> ลดภาษีเพียงอย่างเดียว</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">4. Key Policy Tools แบ่งเป็นกี่ประเภทหลัก?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w8-3-0"><input type="radio" name="qqw8_3" value="0" onchange="onChoose('w8',3,0,1)"> 2</label>
+<label class="quiz-opt" id="opt-w8-3-1"><input type="radio" name="qqw8_3" value="1" onchange="onChoose('w8',3,1,1)"> 3</label>
+<label class="quiz-opt" id="opt-w8-3-2"><input type="radio" name="qqw8_3" value="2" onchange="onChoose('w8',3,2,1)"> 4</label>
+<label class="quiz-opt" id="opt-w8-3-3"><input type="radio" name="qqw8_3" value="3" onchange="onChoose('w8',3,3,1)"> 5</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">5. ข้อใดคือตัวอย่าง Wicked Problem ที่ดีที่สุด?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w8-4-0"><input type="radio" name="qqw8_4" value="0" onchange="onChoose('w8',4,0,1)"> การซ่อมถนน</label>
+<label class="quiz-opt" id="opt-w8-4-1"><input type="radio" name="qqw8_4" value="1" onchange="onChoose('w8',4,1,1)"> การเปลี่ยนแปลงสภาพภูมิอากาศ</label>
+<label class="quiz-opt" id="opt-w8-4-2"><input type="radio" name="qqw8_4" value="2" onchange="onChoose('w8',4,2,1)"> การออกใบอนุญาต</label>
+<label class="quiz-opt" id="opt-w8-4-3"><input type="radio" name="qqw8_4" value="3" onchange="onChoose('w8',4,3,1)"> การเก็บภาษี</label>
+</div></div>
+<div class="quiz-result hidden" id="qr-w8"></div>
+<div class="quiz-actions">
+<button class="btn-submit" onclick="submitQuiz('w8')">ส่งคำตอบ</button>
+<button class="btn-reset" onclick="resetQuiz('w8')">เริ่มใหม่</button>
+</div></div>
+</section>
+<section id="w9" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 2 Case Study Assignment</h2>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1916LlaMrqJZCCs2ZT8BNRyVMMAVmaOOK/view" target="_blank" class="extra-pdf-link">📄 Required Case Study Assignment 2.7 A Plastic Packaging Tax in the UK</a></div>
+</section>
+<section id="w10" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 2 Required Case Study Assignment Solution</h2>
+</section>
+<section id="w11" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 3 Fundamentals of AI and Gen AI</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>สัปดาห์นี้ปูพื้นฐาน AI ตั้งแต่ Machine Learning ไปจนถึง Generative AI (Gen AI) ที่สามารถสร้างข้อความและภาพได้ ครอบคลุมการนำ AI ประยุกต์ใช้ในภาครัฐ พร้อมชี้ให้เห็นความเสี่ยงด้านความลำเอียง ความเป็นส่วนตัว และความโปร่งใสที่ผู้กำหนดนโยบายต้องตระหนัก</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>This module introduces the fundamentals of Artificial Intelligence (AI) and Machine Learning (ML),</p>
+<p>explores the evolution and workings of Generative AI, and demonstrates its practical applications</p>
+<p>through tools like ChatGPT, DALL·E, and MidJourney. Participants will gain a clear understanding of</p>
+<p>AI’s capabilities, limitations, and relevance to public policy, while discovering how generative</p>
+<p>technologies can be leveraged to drive innovation and societal impact.</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Analyse challenges and ethics involved in creating public policies, along with the effects of</p>
+<p>digitalisation and technology on the policy processes</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Understand the basics of artificial intelligence and machine learning (e.g. history, types and</p>
+<p>key AI technologies); explore the capabilities and limitations of generative AI tools; and</p>
+<p>recognize key AI concepts relevant to public policy.</p>
+<p>2. Demonstrate the use of generative AI with tools such as ChatGPT, DALL·E, and MidJourney</p>
+<p>Graded activities.png Key topics</p>
+<p>• Overview of Generative AI</p>
+<p>• Working of AI and Gen AI</p>
+<p>• Applications of Gen AI to effectively improve organization and society</p>
+<p>All the above activities should be completed by Tuesday, October 28, 2025 by 16:29 SGT</p>
+</div>
+</section>
+<section id="w12" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 4 Public Policy Processes</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>กระบวนการนโยบายสาธารณะมี 5 ขั้นตอนหลักใน Policy Cycle ได้แก่ Agenda-Setting, Policy Formulation, Decision-Making, Implementation และ Evaluation สัปดาห์นี้เจาะลึกแต่ละขั้นตอน รวมถึงการออกแบบนโยบายด้วย Design Thinking เครื่องมือนโยบาย และกลไกการเปลี่ยนแปลงนโยบาย</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>In the Public Policy Processes module, Professor Woo describes the five stages of a policy cycle.</p>
+<p>He explains the application of design thinking in policy design. He also discusses policy change and</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Formulate public policies by using a design-centered approach while being sensitive to the</p>
+<p>complex political and societal environment</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Design a public policy process using the policy cycle framework</p>
+<p>2. Apply a design-centred approach to policy formulation</p>
+<p>3. Describe the processes and factors that impact policy change and transformation</p>
+<p>Graded activities.png Key activities Self-study activities.png Self-study</p>
+<p>Required Case Study Assignment 4.5: Self-Study Discussion 4.1: Incremental</p>
+<p>Singapore&#x27;s POFMA Bill Policy Changes</p>
+<p>Self-Study Discussion 4.2: Healthcare</p>
+<p>Self-Study Activity 4.3: Match Policies to</p>
+<p>Self-Study Quiz 4.4: Module 4</p>
+<p>All self-study activities are optional for your</p>
+<p>All the above activities should be completed</p>
+<p>practice and do not count towards the</p>
+</div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1IJT5UIVo47XOi5_kCZTKplXOPyge1DSL/view" target="_blank" class="extra-pdf-link">📄 Self-Study Activity 4.3 Match Policies to Policy Instruments</a></div>
+<div class="unit-block"><h3 class="unit-hd">บทนำ</h3><div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Public Policy Processes Overview <span class="vid-dur">03:13</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/AQJJqZRMX4M" allowfullscreen loading="lazy" title="Public Policy Processes Overview"></iframe></div>
+</div>
+</div></div>
+<div class="unit-block"><h3 class="unit-hd">Unit 1 The Policy Cycle</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ and Video 3 (13 35) Policy Cycle Stage 1 Agenda-Setting <span class="vid-dur">08:48</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/AyTNAtn7lNc" allowfullscreen loading="lazy" title="and Video 3 (13 35) Policy Cycle Stage 1 Agenda-Setting"></iframe></div>
+<a href="https://drive.google.com/file/d/1LpE24HyL1HSl9Zunt5NlCyIB_eOAK2Wy/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Policy Cycle Stage 2 Policy Formulation <span class="vid-dur">06:37</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/HFZvWH9ONzE" allowfullscreen loading="lazy" title="Policy Cycle Stage 2 Policy Formulation"></iframe></div>
+<a href="https://drive.google.com/file/d/1lMlzlG4xlOh6zS7bwc_2gOhV8_6J7aYo/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Policy Cycle Stage 3 Decision-Making <span class="vid-dur">13:00</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/lfuhj6NGvMA" allowfullscreen loading="lazy" title="Policy Cycle Stage 3 Decision-Making"></iframe></div>
+<a href="https://drive.google.com/file/d/156_gD4nNXm6unJ3gS7j2LHIrtCA47gWz/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Policy Cycle Stage 4 Policy Implementation <span class="vid-dur">10:07</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/uQLntZVhr7E" allowfullscreen loading="lazy" title="Policy Cycle Stage 4 Policy Implementation"></iframe></div>
+<a href="https://drive.google.com/file/d/1TgZ6Uf18UyM2A_1MAw_pTVe236IRX5fh/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Policy Cycle Stage 5 Policy Evaluation <span class="vid-dur">05:36</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/SQE8nyM2scY" allowfullscreen loading="lazy" title="Policy Cycle Stage 5 Policy Evaluation"></iframe></div>
+<a href="https://drive.google.com/file/d/1ex8QcMjdsZnshyEq2esm3mntUHCLh4Pt/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 2 Policy Instruments and Design</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Policy Mixes <span class="vid-dur">04:23</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/u9fF4do0rsw" allowfullscreen loading="lazy" title="Policy Mixes"></iframe></div>
+<a href="https://drive.google.com/file/d/1M-97pQD8QneD_wH1pqKWU9waXDM1pD9S/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Design Thinking in Policy Design <span class="vid-dur">03:53</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/0TMUIxW6oOQ" allowfullscreen loading="lazy" title="Design Thinking in Policy Design"></iframe></div>
+<a href="https://drive.google.com/file/d/1VQJY07rHHSgPAKnQ0lZ8EDm_gEZENnmw/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Policy Instruments <span class="vid-dur">07:45</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/hFOCjKH8oMI" allowfullscreen loading="lazy" title="Policy Instruments"></iframe></div>
+<a href="https://drive.google.com/file/d/1Ry28nNfHPDSOZbZcRTQcBq1rO1yGfpNs/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+<div class="lesson-txt"><div class="lesson-lbl">📖 Self-Study Activity 4.3 Match Policies to Policy Instruments</div>
+<p>Module outcomes.png Learning Outcomes Addressed</p>
+<p>1. Describe the processes and factors that impact policy change and transformation</p>
+<p>Note: Click &quot;Check Answer&quot; to validate your responses. Click &quot;Finish&quot; to restart the activity. Click</p>
+<p>&quot;Next&quot; to move to the next page.</p>
+<p>Note: This is a self-study activity for your practice and does not count towards programme</p>
+<p>completion. However, we recommend that you complete the activity to gain a holistic learning</p>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 3 Policy Changes and Transformation</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Policy Change <span class="vid-dur">08:15</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/JkG0xVzm6KI" allowfullscreen loading="lazy" title="Policy Change"></iframe></div>
+<a href="https://drive.google.com/file/d/1j0b-tzwhHyfqBIOohGASHx8hrnVn3kru/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Public Policy Processes Summary <span class="vid-dur">02:11</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/04rddTC0dvk" allowfullscreen loading="lazy" title="Public Policy Processes Summary"></iframe></div>
+<a href="https://drive.google.com/file/d/1OGiP8lrAW8vTJBJJr38uuOdZIsmMZZoK/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block res-block"><h3 class="unit-hd">📚 แหล่งเรียนรู้เพิ่มเติม</h3>
+<div class="res-item"><a href="https://drive.google.com/file/d/1eF8fJqaojcN5p1cshmfEFmbkaxSu7SwX/view" target="_blank" class="res-link">📑 Week 4 Professor Woo&#x27;s Recommendation for Further Learning</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>Dr Woo Jun Jie_Closeup.pngHere are some additional resources I</p>
+<p>Designing Public Policies Principles and Instruments by Michael</p>
+<p>On Design Thinking by Harvard Business Review</p>
+<p>The Public Policy Primer by Howlett, Ramesh, et. al.</p>
+</div>
+</div>
+<div class="res-item"><a href="https://drive.google.com/file/d/1k5TncyudCQsYvLdIwEgEr-1UD0cgL2JS/view" target="_blank" class="res-link">📑 Week 4 Summary and Video Transcripts</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>This week, you learnt how to:</p>
+<p>Design a public policy process using the policy cycle framework</p>
+<p>Apply a design-centred approach to policy formulation</p>
+<p>Describe the processes and factors that impact policy change and transformation</p>
+<p>Here are some helpful downloads for this week:</p>
+</div>
+</div>
+</div>
+<div class="quiz-block">
+<h3 class="quiz-heading">🧠 แบบทดสอบหลังเรียน</h3>
+<div class="quiz-q"><div class="quiz-q-text">1. Policy Cycle มีกี่ขั้นตอนหลัก?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w12-0-0"><input type="radio" name="qqw12_0" value="0" onchange="onChoose('w12',0,0,2)"> 3</label>
+<label class="quiz-opt" id="opt-w12-0-1"><input type="radio" name="qqw12_0" value="1" onchange="onChoose('w12',0,1,2)"> 4</label>
+<label class="quiz-opt" id="opt-w12-0-2"><input type="radio" name="qqw12_0" value="2" onchange="onChoose('w12',0,2,2)"> 5</label>
+<label class="quiz-opt" id="opt-w12-0-3"><input type="radio" name="qqw12_0" value="3" onchange="onChoose('w12',0,3,2)"> 6</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">2. Policy Cycle Stage 1 คืออะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w12-1-0"><input type="radio" name="qqw12_1" value="0" onchange="onChoose('w12',1,0,1)"> Policy Evaluation</label>
+<label class="quiz-opt" id="opt-w12-1-1"><input type="radio" name="qqw12_1" value="1" onchange="onChoose('w12',1,1,1)"> Agenda-Setting</label>
+<label class="quiz-opt" id="opt-w12-1-2"><input type="radio" name="qqw12_1" value="2" onchange="onChoose('w12',1,2,1)"> Policy Implementation</label>
+<label class="quiz-opt" id="opt-w12-1-3"><input type="radio" name="qqw12_1" value="3" onchange="onChoose('w12',1,3,1)"> Decision-Making</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">3. Design Thinking ช่วยการออกแบบนโยบายอย่างไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w12-2-0"><input type="radio" name="qqw12_2" value="0" onchange="onChoose('w12',2,0,1)"> ลดงบประมาณ</label>
+<label class="quiz-opt" id="opt-w12-2-1"><input type="radio" name="qqw12_2" value="1" onchange="onChoose('w12',2,1,1)"> เน้นผู้ใช้เป็นศูนย์กลางและทดลองแก้ปัญหา</label>
+<label class="quiz-opt" id="opt-w12-2-2"><input type="radio" name="qqw12_2" value="2" onchange="onChoose('w12',2,2,1)"> เพิ่มกฎระเบียบ</label>
+<label class="quiz-opt" id="opt-w12-2-3"><input type="radio" name="qqw12_2" value="3" onchange="onChoose('w12',2,3,1)"> ทำให้นโยบายซับซ้อน</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">4. Policy Mixes คืออะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w12-3-0"><input type="radio" name="qqw12_3" value="0" onchange="onChoose('w12',3,0,0)"> การผสมผสานเครื่องมือนโยบายหลายอย่างแก้ปัญหาเดียวกัน</label>
+<label class="quiz-opt" id="opt-w12-3-1"><input type="radio" name="qqw12_3" value="1" onchange="onChoose('w12',3,1,0)"> การรวมกระทรวง</label>
+<label class="quiz-opt" id="opt-w12-3-2"><input type="radio" name="qqw12_3" value="2" onchange="onChoose('w12',3,2,0)"> การตั้งงบประมาณ</label>
+<label class="quiz-opt" id="opt-w12-3-3"><input type="radio" name="qqw12_3" value="3" onchange="onChoose('w12',3,3,0)"> การประชุมร่วม</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">5. ขั้นตอนใดใน Policy Cycle ที่เกิดหลัง Decision-Making?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w12-4-0"><input type="radio" name="qqw12_4" value="0" onchange="onChoose('w12',4,0,2)"> Agenda-Setting</label>
+<label class="quiz-opt" id="opt-w12-4-1"><input type="radio" name="qqw12_4" value="1" onchange="onChoose('w12',4,1,2)"> Policy Formulation</label>
+<label class="quiz-opt" id="opt-w12-4-2"><input type="radio" name="qqw12_4" value="2" onchange="onChoose('w12',4,2,2)"> Policy Implementation</label>
+<label class="quiz-opt" id="opt-w12-4-3"><input type="radio" name="qqw12_4" value="3" onchange="onChoose('w12',4,3,2)"> Evaluation</label>
+</div></div>
+<div class="quiz-result hidden" id="qr-w12"></div>
+<div class="quiz-actions">
+<button class="btn-submit" onclick="submitQuiz('w12')">ส่งคำตอบ</button>
+<button class="btn-reset" onclick="resetQuiz('w12')">เริ่มใหม่</button>
+</div></div>
+</section>
+<section id="w13" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 4 Case Study Assignment</h2>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1oGvPce8T2ROdMDZIUNDWzSmcD5-frLFi/view" target="_blank" class="extra-pdf-link">📄 Required Case Study Assignment 4.5 Singapore&#x27;s POFMA Bill</a></div>
+</section>
+<section id="w14" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 4 Required Case Study Assignment Solution</h2>
+</section>
+<section id="w15" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 5 Policy Institutions and Actors</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>นโยบายสาธารณะถูกกำหนดผ่านสถาบันและผู้กระทำหลายฝ่าย สัปดาห์นี้ศึกษาทฤษฎีสถาบันนิยม 3 แบบ ได้แก่ Historical, Sociological และ Rational Choice Institutionalism รวมถึง Multiple Streams Model และบทบาทของ Policy Entrepreneurs ในการผลักดันการเปลี่ยนแปลงนโยบาย</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>In the Policy Institutions and Actors module, Professor Woo describes three types of institutions:</p>
+<p>historical, sociological and rational choice. He explains the role of policy entrepreneurs in driving the</p>
+<p>policy process. He also discusses the influence of politics and society on policy.</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Formulate public policies by using a design-centered approach while being sensitive to the</p>
+<p>complex political and societal environment</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Describe the institutions that shape policy processes and policymaking</p>
+<p>2. Explain the role of policy entrepreneurs in the agenda-setting process</p>
+<p>3. Discuss the role of policy and societal actors in co-creating policy solutions</p>
+<p>4. Apply institutional theory to the policy context to analyse a policy issue</p>
+<p>Graded activities.png Key activities Self-study activities.png Self-study</p>
+<p>Required Case Study Assignment 4.6: Self-Study Discussion 5.1: Path</p>
+<p>Japan’s Withdrawal from the International Dependency in the Policy Context</p>
+<p>Whaling Commission Self-Study Discussion 5.2: Sociological</p>
+<p>Institutionalism and Policymaking</p>
+<p>Self-Study Discussion 5.3: Policy</p>
+<p>Entrepreneurs who Sparked Policy</p>
+</div>
+<div class="unit-block"><h3 class="unit-hd">บทนำ</h3><div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Policy Institutions and Actors Overview <span class="vid-dur">06:58</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/Z0diazZ3ZaM" allowfullscreen loading="lazy" title="Policy Institutions and Actors Overview"></iframe></div>
+</div>
+</div></div>
+<div class="unit-block"><h3 class="unit-hd">Unit 1 Institutions</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Historical Institutionalism <span class="vid-dur">07:40</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/qQipk3a4KuQ" allowfullscreen loading="lazy" title="Historical Institutionalism"></iframe></div>
+<a href="https://drive.google.com/file/d/1GQBE__-h8WqgiLW7WFWCw8U-sbdHVYHc/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Sociological Institutionalism <span class="vid-dur">04:33</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/5zb9KkctGnM" allowfullscreen loading="lazy" title="Sociological Institutionalism"></iframe></div>
+<a href="https://drive.google.com/file/d/1W6N_MPcWr8ZNZPmTLB9PctJ5Id3vHabi/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Rational Choice Institutionalism <span class="vid-dur">04:49</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/7j6itEda82s" allowfullscreen loading="lazy" title="Rational Choice Institutionalism"></iframe></div>
+<a href="https://drive.google.com/file/d/1GZ-VV2XLUuD2quU8bXTlMZutAD8fQ1Ll/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 2 Policy Entrepreneurs</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Multiple Streams Model <span class="vid-dur">05:07</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/bXuZQy-n1bc" allowfullscreen loading="lazy" title="Multiple Streams Model"></iframe></div>
+<a href="https://drive.google.com/file/d/1ANn7VcwcGndbfHH5HQ6NjdryTvIHn-1W/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Policy Entrepreneurs <span class="vid-dur">07:10</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/kewbswnhIo4" allowfullscreen loading="lazy" title="Policy Entrepreneurs"></iframe></div>
+<a href="https://drive.google.com/file/d/1GWofErlFS44CggeJhT6wKZPAvWCklawJ/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 3 Politics, Society and Policy</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Influential Actors in Policymaking <span class="vid-dur">12:14</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/URXX97uqq9Q" allowfullscreen loading="lazy" title="Influential Actors in Policymaking"></iframe></div>
+<a href="https://drive.google.com/file/d/1nbA-19z5WnAvCj2gApxh0obDYgINUVCa/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Policy Institutions and Actors Summary <span class="vid-dur">02:12</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/Q91aA3JsOR8" allowfullscreen loading="lazy" title="Policy Institutions and Actors Summary"></iframe></div>
+<a href="https://drive.google.com/file/d/1wWwJDcElocFlUgtGY58ahsMwEgZXOjeG/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block res-block"><h3 class="unit-hd">📚 แหล่งเรียนรู้เพิ่มเติม</h3>
+<div class="res-item"><a href="https://drive.google.com/file/d/125wZv-Xc6xEkwhHaHwY97kSJVwbaXxRY/view" target="_blank" class="res-link">📑 Week 5 Summary and Video Transcripts</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>This week, you learnt how to:</p>
+<p>Describe the institutions that shape policy processes and policymaking</p>
+<p>Explain the role of policy entrepreneurs in the agenda-setting process</p>
+<p>Discuss the role of policy and societal actors in co-creating policy solutions</p>
+<p>Apply institutional theory to the policy context to analyse a policy issue</p>
+<p>Here are some helpful downloads for this week:</p>
+</div>
+</div>
+</div>
+<div class="quiz-block">
+<h3 class="quiz-heading">🧠 แบบทดสอบหลังเรียน</h3>
+<div class="quiz-q"><div class="quiz-q-text">1. Historical Institutionalism เชื่อว่าอะไรส่งผลต่อนโยบายปัจจุบัน?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w15-0-0"><input type="radio" name="qqw15_0" value="0" onchange="onChoose('w15',0,0,1)"> เทคโนโลยีใหม่เท่านั้น</label>
+<label class="quiz-opt" id="opt-w15-0-1"><input type="radio" name="qqw15_0" value="1" onchange="onChoose('w15',0,1,1)"> โครงสร้างสถาบันในอดีต (path dependency)</label>
+<label class="quiz-opt" id="opt-w15-0-2"><input type="radio" name="qqw15_0" value="2" onchange="onChoose('w15',0,2,1)"> ความต้องการตลาด</label>
+<label class="quiz-opt" id="opt-w15-0-3"><input type="radio" name="qqw15_0" value="3" onchange="onChoose('w15',0,3,1)"> ความเห็นสาธารณะ</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">2. Multiple Streams Model ประกอบด้วย 3 กระแสใด?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w15-1-0"><input type="radio" name="qqw15_1" value="0" onchange="onChoose('w15',1,0,1)"> เศรษฐกิจ สังคม วัฒนธรรม</label>
+<label class="quiz-opt" id="opt-w15-1-1"><input type="radio" name="qqw15_1" value="1" onchange="onChoose('w15',1,1,1)"> ปัญหา นโยบาย การเมือง</label>
+<label class="quiz-opt" id="opt-w15-1-2"><input type="radio" name="qqw15_1" value="2" onchange="onChoose('w15',1,2,1)"> ข้อมูล งบประมาณ บุคลากร</label>
+<label class="quiz-opt" id="opt-w15-1-3"><input type="radio" name="qqw15_1" value="3" onchange="onChoose('w15',1,3,1)"> กฎหมาย บริหาร ตุลาการ</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">3. Policy Entrepreneurs ใช้ Policy Window เพื่ออะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w15-2-0"><input type="radio" name="qqw15_2" value="0" onchange="onChoose('w15',2,0,1)"> ป้องกันนโยบายใหม่</label>
+<label class="quiz-opt" id="opt-w15-2-1"><input type="radio" name="qqw15_2" value="1" onchange="onChoose('w15',2,1,1)"> ผลักดันนโยบายในช่วงเวลาที่เหมาะสม</label>
+<label class="quiz-opt" id="opt-w15-2-2"><input type="radio" name="qqw15_2" value="2" onchange="onChoose('w15',2,2,1)"> ขัดขวางการปฏิรูป</label>
+<label class="quiz-opt" id="opt-w15-2-3"><input type="radio" name="qqw15_2" value="3" onchange="onChoose('w15',2,3,1)"> ลดงบประมาณ</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">4. Sociological Institutionalism มองว่าสถาบันได้รับอิทธิพลจากอะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w15-3-0"><input type="radio" name="qqw15_3" value="0" onchange="onChoose('w15',3,0,1)"> กฎหมายเท่านั้น</label>
+<label class="quiz-opt" id="opt-w15-3-1"><input type="radio" name="qqw15_3" value="1" onchange="onChoose('w15',3,1,1)"> บรรทัดฐาน ค่านิยม และวัฒนธรรมสังคม</label>
+<label class="quiz-opt" id="opt-w15-3-2"><input type="radio" name="qqw15_3" value="2" onchange="onChoose('w15',3,2,1)"> แรงกดดันตลาด</label>
+<label class="quiz-opt" id="opt-w15-3-3"><input type="radio" name="qqw15_3" value="3" onchange="onChoose('w15',3,3,1)"> เทคโนโลยี</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">5. Rational Choice Institutionalism มองพฤติกรรมผู้กระทำอย่างไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w15-4-0"><input type="radio" name="qqw15_4" value="0" onchange="onChoose('w15',4,0,1)"> ตามความรู้สึก</label>
+<label class="quiz-opt" id="opt-w15-4-1"><input type="radio" name="qqw15_4" value="1" onchange="onChoose('w15',4,1,1)"> เลือกทางเลือกที่ให้ประโยชน์สูงสุด</label>
+<label class="quiz-opt" id="opt-w15-4-2"><input type="radio" name="qqw15_4" value="2" onchange="onChoose('w15',4,2,1)"> ตามประเพณี</label>
+<label class="quiz-opt" id="opt-w15-4-3"><input type="radio" name="qqw15_4" value="3" onchange="onChoose('w15',4,3,1)"> แบบสุ่ม</label>
+</div></div>
+<div class="quiz-result hidden" id="qr-w15"></div>
+<div class="quiz-actions">
+<button class="btn-submit" onclick="submitQuiz('w15')">ส่งคำตอบ</button>
+<button class="btn-reset" onclick="resetQuiz('w15')">เริ่มใหม่</button>
+</div></div>
+</section>
+<section id="w16" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 5 Case Study Assignment</h2>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1PQu8eSs7MjsrwDFLeTl8UeelGS-MJsHB/view" target="_blank" class="extra-pdf-link">📄 Required Case Study Assignment 5.6 Japan’s Withdrawal from the International Whaling Commission</a></div>
+</section>
+<section id="w17" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 5 Required Case Study Assignment Solution</h2>
+<div class="extra-card"><a href="https://drive.google.com/file/d/13YgxP_wEhscihUYk_LoxczJDQYSSjTod/view" target="_blank" class="extra-pdf-link">📄 Solution Required Case Study Assignment 5.6</a></div>
+</section>
+<section id="w18" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 6 AI and Public Policy</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>AI กำลังเปลี่ยนแปลงการกำหนดนโยบายสาธารณะอย่างลึกซึ้ง สัปดาห์นี้สำรวจการนำ AI มาใช้ในการวิเคราะห์ข้อมูล การให้บริการภาครัฐ และการตัดสินใจ พร้อมตัวอย่างจากรัฐบาลทั่วโลก และความท้าทายด้านจริยธรรมที่มาพร้อมกับการใช้ AI ในภาครัฐ</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>In this week’s focus, you will explore how AI is transforming public policy through smarter data</p>
+<p>analysis, forecasting, and public engagement. AI helps governments identify trends, simulate future</p>
+<p>scenarios, and tailor responses—whether for healthcare, urban planning, or crisis management. It</p>
+<p>also enables real-time public feedback through sentiment analysis and chatbots, making</p>
+<p>governance more responsive.</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Analyse challenges and ethics involved in creating public policies, along with the effects of</p>
+<p>digitalisation and technology on policy processes</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Analyze how AI impacts public policy design and implementation (e.g. data analysis,</p>
+<p>forecasting and public engagement); and explore case studies of AI in public decision-making.</p>
+<p>2. Look at how institutes like GovLab&#x27;s softwares powered by AI and data visualization platforms</p>
+<p>Graded activities.png Key Topics</p>
+<p>AI adoption in the public policy context</p>
+<p>AI in the delivery of public services</p>
+<p>All the above activities should be completed by Tuesday, November 18, 2025 by 16:29 SGT</p>
+<p>Please use this Q&amp;A Discussion Board to post your questions and reply to other participants as</p>
+<p>you engage with the material in this module. Your Programme Leader will moderate this forum to</p>
+</div>
+</section>
+<section id="w19" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 7 Assessing and Evaluating Policies</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>การประเมินนโยบายต้องอาศัยเครื่องมือเชิงปริมาณ สัปดาห์นี้ครอบคลุม Correlation vs. Causation, Regression Analysis, Statistical Uncertainty และ Cost-Benefit Analysis รวมถึง Causal Analysis ที่ช่วยระบุว่านโยบายส่งผลจริงหรือไม่ โดยคำนึงถึงมิติเวลาและพื้นที่</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>In the Assessing and Evaluating Policies module, Professor Woo explains how to conduct a</p>
+<p>quantitative analysis of public policy. He discusses different quantitative analytical techniques,</p>
+<p>including regression, correlation and statistical analysis. He also explains how to do a cost-benefit</p>
+<p>analysis of policies and calculate the Pareto efficiency. At the end of the module, he explains how to</p>
+<p>evaluate policy impacts using causal mechanisms.</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Evaluate policies using quantitative analysis techniques, impact evaluation and cost-benefit</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Develop foundational skills for quantitative policy analysis</p>
+<p>2. Conduct a cost-benefit analysis of a policy</p>
+<p>3. Evaluate the impact of a policy on society</p>
+<p>Graded activities.png Key activities Self-study activities.png Self-study</p>
+<p>Required Case Study Assignment 7.5: Air Self-Study Activity 7.1: Correlation or</p>
+<p>Pollution Control in the Indian Power Sector Causation</p>
+<p>Self-Study Discussion 7.2: A Cost-Benefit of</p>
+<p>the Alcohol Consumption Tax</p>
+<p>Self-Study Discussion 7.3: Benefits and</p>
+<p>Limitations of the Cost-Benefit Analysis</p>
+</div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1D2R9ILeZKyhFLWTAPCepH8NeFsiInMNX/view" target="_blank" class="extra-pdf-link">📄 Self-Study Activity 7.1 Correlation or Causation</a></div>
+<div class="unit-block"><h3 class="unit-hd">บทนำ</h3><div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Assessing and Evaluating Policies Overview <span class="vid-dur">03:13</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/J91HXYxsKec" allowfullscreen loading="lazy" title="Assessing and Evaluating Policies Overview"></iframe></div>
+</div>
+</div></div>
+<div class="unit-block"><h3 class="unit-hd">Unit 1 Quantitative Analysis Regression, Correlation and Statistical Uncertainty</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Introduction to Quantitative Analysis in Policy Design <span class="vid-dur">03:36</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/FOQkS_JO3eM" allowfullscreen loading="lazy" title="Introduction to Quantitative Analysis in Policy Design"></iframe></div>
+<a href="https://drive.google.com/file/d/1hsLBP9FcJE-mBJPXC_DwWVxerBdpN2Ni/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Correlation <span class="vid-dur">05:11</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/pZ52ENRGfU8" allowfullscreen loading="lazy" title="Correlation"></iframe></div>
+<a href="https://drive.google.com/file/d/1JusU-8kvWfLG2l9_3cQY3nkozVNIFhRY/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Causation <span class="vid-dur">03:32</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/4y1AWAUh58Y" allowfullscreen loading="lazy" title="Causation"></iframe></div>
+<a href="https://drive.google.com/file/d/1z0vyd9xEd2w29fAHaOxup9-0ZwI3I0rD/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Comparing Correlation and Causation <span class="vid-dur">03:27</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/_5i6vNGWFrw" allowfullscreen loading="lazy" title="Comparing Correlation and Causation"></iframe></div>
+<a href="https://drive.google.com/file/d/1tSkeK30-cTKcBiKcy4aO9oI_kbgbrwnH/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Statistical Analysis <span class="vid-dur">04:14</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/Yzvt4-xkGzg" allowfullscreen loading="lazy" title="Statistical Analysis"></iframe></div>
+<a href="https://drive.google.com/file/d/18AvBDKjGK9anqnr2XGYBjAaXSv93BhLW/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Regression Analysis <span class="vid-dur">08:52</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/pTac22VLotE" allowfullscreen loading="lazy" title="Regression Analysis"></iframe></div>
+<a href="https://drive.google.com/file/d/1Uw_uQZo-vp9ARE418rcwn3Z5_ZcBfUjT/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Statistical Uncertainty <span class="vid-dur">05:19</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/gI_h4YUJFVA" allowfullscreen loading="lazy" title="Statistical Uncertainty"></iframe></div>
+<a href="https://drive.google.com/file/d/1iO6wUFxfCEjHOKI1duFOvMLcqGEkrtsc/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+<div class="lesson-txt"><div class="lesson-lbl">📖 Self-Study Activity 7.1 Correlation or Causation</div>
+<p>Module outcomes.png Learning Outcomes Addressed</p>
+<p>1. Develop foundational skills for quantitative policy analysis</p>
+<p>Note: Click &quot;Check Answer&quot; to validate your responses. Click &quot;Refresh&quot; to restart the activity. Click</p>
+<p>&quot;Next&quot; to move to the next page.</p>
+<p>Note: This is a self-study activity for your practice and does not count towards programme</p>
+<p>completion. However, we recommend that you complete the activity to gain a holistic learning</p>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 2 Cost- Benefit Analysis</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Pareto Efficiency <span class="vid-dur">03:36</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/iBMLzWTHq5Y" allowfullscreen loading="lazy" title="Pareto Efficiency"></iframe></div>
+<a href="https://drive.google.com/file/d/15gl1TshXYZ3CXTzxZNOYuYfpWVsdHQla/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Limitations of the Cost-Benefit Analysis <span class="vid-dur">04:51</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/80-NUn4rPhA" allowfullscreen loading="lazy" title="Limitations of the Cost-Benefit Analysis"></iframe></div>
+<a href="https://drive.google.com/file/d/1zuYhYmAS__juVgpRL-76g8_OdO0TwP3O/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Cost-Benefit Analysis <span class="vid-dur">12:43</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/DCwuPworewk" allowfullscreen loading="lazy" title="Cost-Benefit Analysis"></iframe></div>
+<a href="https://drive.google.com/file/d/1OsArfz5jm-27-a5Ep4wHD-7ri_WmbwJZ/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 3 Evaluating Policy Impacts</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Causal Analysis Introduction <span class="vid-dur">06:10</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/pxt_CvYzVJM" allowfullscreen loading="lazy" title="Causal Analysis Introduction"></iframe></div>
+<a href="https://drive.google.com/file/d/1FrBPTYoXmTaRRjCDgqBhF9zXtKNYeEbX/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Causal Analysis Appreciating Time and Space <span class="vid-dur">05:03</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/SZcb4Ols4M0" allowfullscreen loading="lazy" title="Causal Analysis Appreciating Time and Space"></iframe></div>
+<a href="https://drive.google.com/file/d/1E6-RXrTUmqwYwj1be1tddm3No6ajfKU_/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Causal Mechanisms <span class="vid-dur">05:57</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/tTlgWIi_zsY" allowfullscreen loading="lazy" title="Causal Mechanisms"></iframe></div>
+<a href="https://drive.google.com/file/d/1P_0y--ccUb-UV0flT1Mydb9l7WfYYtT6/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Assessing and Evaluating Policies Summary <span class="vid-dur">02:59</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/2PgjvBKhYn8" allowfullscreen loading="lazy" title="Assessing and Evaluating Policies Summary"></iframe></div>
+<a href="https://drive.google.com/file/d/1gp7SCv093vZVTE710ScVNmr7hfuh02tV/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block res-block"><h3 class="unit-hd">📚 แหล่งเรียนรู้เพิ่มเติม</h3>
+<div class="res-item"><a href="https://drive.google.com/file/d/1x6kwXQ4JyHLBXkfmvDW9cfBl_gR5_QAy/view" target="_blank" class="res-link">📑 Week 7 Summary and Video Transcripts</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>This week, you learnt how to:</p>
+<p>Develop foundational skills for quantitative policy analysis</p>
+<p>Conduct a cost-benefit analysis of a policy</p>
+<p>Evaluate the impact of a policy on society</p>
+<p>Here are some helpful downloads for this week:</p>
+</div>
+</div>
+</div>
+<div class="quiz-block">
+<h3 class="quiz-heading">🧠 แบบทดสอบหลังเรียน</h3>
+<div class="quiz-q"><div class="quiz-q-text">1. ความแตกต่างระหว่าง Correlation กับ Causation คืออะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w19-0-0"><input type="radio" name="qqw19_0" value="0" onchange="onChoose('w19',0,0,1)"> ไม่ต่างกัน</label>
+<label class="quiz-opt" id="opt-w19-0-1"><input type="radio" name="qqw19_0" value="1" onchange="onChoose('w19',0,1,1)"> Correlation คือความสัมพันธ์ที่เปลี่ยนไปพร้อมกัน ส่วน Causation คือ A ทำให้เกิด B</label>
+<label class="quiz-opt" id="opt-w19-0-2"><input type="radio" name="qqw19_0" value="2" onchange="onChoose('w19',0,2,1)"> Causation อ่อนกว่า</label>
+<label class="quiz-opt" id="opt-w19-0-3"><input type="radio" name="qqw19_0" value="3" onchange="onChoose('w19',0,3,1)"> ใช้แทนกันได้</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">2. Regression Analysis ช่วยนักวิเคราะห์นโยบายอย่างไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w19-1-0"><input type="radio" name="qqw19_1" value="0" onchange="onChoose('w19',1,0,1)"> ตรวจสอบงบประมาณ</label>
+<label class="quiz-opt" id="opt-w19-1-1"><input type="radio" name="qqw19_1" value="1" onchange="onChoose('w19',1,1,1)"> หาความสัมพันธ์และทำนายผลลัพธ์จากตัวแปรหลายตัว</label>
+<label class="quiz-opt" id="opt-w19-1-2"><input type="radio" name="qqw19_1" value="2" onchange="onChoose('w19',1,2,1)"> ลดต้นทุน</label>
+<label class="quiz-opt" id="opt-w19-1-3"><input type="radio" name="qqw19_1" value="3" onchange="onChoose('w19',1,3,1)"> วาดกราฟ</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">3. Cost-Benefit Analysis (CBA) วัดอะไรเป็นหลัก?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w19-2-0"><input type="radio" name="qqw19_2" value="0" onchange="onChoose('w19',2,0,1)"> ความพึงพอใจประชาชน</label>
+<label class="quiz-opt" id="opt-w19-2-1"><input type="radio" name="qqw19_2" value="1" onchange="onChoose('w19',2,1,1)"> ต้นทุนทั้งหมดเทียบกับผลประโยชน์ที่คาดว่าจะได้รับ</label>
+<label class="quiz-opt" id="opt-w19-2-2"><input type="radio" name="qqw19_2" value="2" onchange="onChoose('w19',2,2,1)"> จำนวนผู้รับบริการ</label>
+<label class="quiz-opt" id="opt-w19-2-3"><input type="radio" name="qqw19_2" value="3" onchange="onChoose('w19',2,3,1)"> ระยะเวลาดำเนินนโยบาย</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">4. Statistical Uncertainty หมายถึงอะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w19-3-0"><input type="radio" name="qqw19_3" value="0" onchange="onChoose('w19',3,0,1)"> ข้อมูลไม่ครบ</label>
+<label class="quiz-opt" id="opt-w19-3-1"><input type="radio" name="qqw19_3" value="1" onchange="onChoose('w19',3,1,1)"> ความไม่แน่นอนของผลลัพธ์ที่วัดจากข้อมูล ต้องระบุค่าความเชื่อมั่น</label>
+<label class="quiz-opt" id="opt-w19-3-2"><input type="radio" name="qqw19_3" value="2" onchange="onChoose('w19',3,2,1)"> นักวิเคราะห์ขาดความรู้</label>
+<label class="quiz-opt" id="opt-w19-3-3"><input type="radio" name="qqw19_3" value="3" onchange="onChoose('w19',3,3,1)"> ระบบผิดพลาด</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">5. Pareto Efficiency หมายถึงสถานการณ์ใด?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w19-4-0"><input type="radio" name="qqw19_4" value="0" onchange="onChoose('w19',4,0,1)"> ทุกคนได้ผลประโยชน์เท่ากัน</label>
+<label class="quiz-opt" id="opt-w19-4-1"><input type="radio" name="qqw19_4" value="1" onchange="onChoose('w19',4,1,1)"> ไม่สามารถทำให้ใครดีขึ้นโดยไม่ทำให้คนอื่นแย่ลง</label>
+<label class="quiz-opt" id="opt-w19-4-2"><input type="radio" name="qqw19_4" value="2" onchange="onChoose('w19',4,2,1)"> รัฐกำไรสูงสุด</label>
+<label class="quiz-opt" id="opt-w19-4-3"><input type="radio" name="qqw19_4" value="3" onchange="onChoose('w19',4,3,1)"> ตลาดแข่งขันสมบูรณ์</label>
+</div></div>
+<div class="quiz-result hidden" id="qr-w19"></div>
+<div class="quiz-actions">
+<button class="btn-submit" onclick="submitQuiz('w19')">ส่งคำตอบ</button>
+<button class="btn-reset" onclick="resetQuiz('w19')">เริ่มใหม่</button>
+</div></div>
+</section>
+<section id="w20" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 7 Case Study Assignments</h2>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1yHqattlwD2njszdw5Uqs6fUsmRztMcN8/view" target="_blank" class="extra-pdf-link">📄 Required Case Study Assignment 7.5 Air Pollution Control in the Indian Power Sector</a></div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/19Bbl7Et9UcQSG99Saw0PeNcHFzur0gwx/view" target="_blank" class="extra-pdf-link">📄 Self-Study Case Follow-Up Assignment 7.6 Air Pollution Control</a></div>
+</section>
+<section id="w21" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 7 Required Case Study Assignment Solution</h2>
+</section>
+<section id="w22" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 8 AI and Policy Evaluation</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>สัปดาห์นี้เชื่อมโยง AI เข้ากับกระบวนการประเมินนโยบาย สำรวจว่า AI tools ช่วยวิเคราะห์ข้อมูลขนาดใหญ่และประเมินผลกระทบของนโยบายได้อย่างไร พร้อมตั้งคำถามถึงข้อจำกัดและความน่าเชื่อถือของ AI ในบริบทนโยบาย</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>Policy evaluation is a critical skill. This week focuses on quantitative methods, cost-benefit analysis,</p>
+<p>and impact evaluation. You will also learn about AI tools that enhance policy assessment and</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Evaluate policies using quantitative analysis techniques, impact evaluation and cost-benefit</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Learn how AI can evaluate policy outcomes (e.g. predictive analytics and sentiment analysis);</p>
+<p>identify biases in policy impact with AI tools; and understand AI’s role in measuring impact and</p>
+<p>2. Look at Google Cloud AutoML for sentiment analysis and Jupyter Notebooks for data</p>
+<p>Graded activities.png Key Topics</p>
+<p>Importance of AI in Public policy process</p>
+<p>AI tools for policy evaluation</p>
+<p>All the above activities should be completed by Tuesday, December 02, 2025, by 16:29 SGT.</p>
+<p>Please use this Q&amp;A Discussion Board to post your questions and reply to other participants as</p>
+<p>you engage with the material in this module. Your Programme Leader will moderate this forum to</p>
+<p>respond to your content-related questions. This discussion board may also assist you in your</p>
+<p>preparation for office hours. We suggest you bookmark this page and return to it often.</p>
+<p>Need Help? Contact Programme Support</p>
+<p>For assistance, select Support in the programme menu. The Help Centre has answers to the most</p>
+</div>
+</section>
+<section id="w23" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 9 Policy Communication</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>การสื่อสารที่มีประสิทธิภาพเป็นหัวใจของนโยบายสาธารณะ สัปดาห์นี้สอนการเขียน Policy Memo และ Policy Brief กลยุทธ์ Lobbying และ Advocacy รวมถึง Advocacy Coalition Framework โดยใช้กรณีศึกษาการสื่อสาร COVID-19 ของไต้หวันเป็นตัวอย่าง</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>In the Policy Communication module, Professor Woo explains communication mediums in public</p>
+<p>policy. He also describes components of policy memos and media releases. In the end, he</p>
+<p>discusses the role of lobbying and advocacy in public policy.</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Build effective policy communications using data, memos and briefs</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Write clear and concise policy memos</p>
+<p>2. Explain channels for communicating programmes and goals between advocacy groups and</p>
+<p>3. Use data for effective public policy communication</p>
+<p>Graded activities.png Key activities Self-study activities.png Self-study</p>
+<p>Required Case Study Assignment 9.4: The Self-Study Discussion 9.1: The Use of</p>
+<p>Pink Tax across the Globe Technology and Public Trust</p>
+<p>Self-Study Discussion 9.2: Policy Issues</p>
+<p>around the Grounding of Airplanes</p>
+<p>Self-Study Quiz 9.3: Module 9</p>
+<p>All self-study activities are optional for your</p>
+<p>All the above activities should be completed</p>
+<p>practice and do not count towards the</p>
+</div>
+<div class="unit-block"><h3 class="unit-hd">บทนำ</h3><div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Policy Communication Overview <span class="vid-dur">06:38</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/qHswX-ckOHI" allowfullscreen loading="lazy" title="Policy Communication Overview"></iframe></div>
+</div>
+</div></div>
+<div class="unit-block"><h3 class="unit-hd">Unit 1 Public Policy Communication</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Communication in the Policy Cycle <span class="vid-dur">09:02</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/AF_2YEzlw4g" allowfullscreen loading="lazy" title="Communication in the Policy Cycle"></iframe></div>
+<a href="https://drive.google.com/file/d/1qu0DCv-RLNEls0hfuU6HzGHwJCcLrxeM/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Channels of Communication <span class="vid-dur">06:30</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/WriASA92SA4" allowfullscreen loading="lazy" title="Channels of Communication"></iframe></div>
+<a href="https://drive.google.com/file/d/15NX--Tpxpeg1-SZ5tlE6Qihh-7c6mWbw/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Case Study Taiwan’s COVID-19 Communications <span class="vid-dur">04:47</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/9wINzaGTBhk" allowfullscreen loading="lazy" title="Case Study Taiwan’s COVID-19 Communications"></iframe></div>
+<a href="https://drive.google.com/file/d/1pQb-SiMNNdYEFAPHdhIaPXkJy4oUEBRn/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Crafting a Media Release <span class="vid-dur">07:30</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/1DJl_DrUUaU" allowfullscreen loading="lazy" title="Crafting a Media Release"></iframe></div>
+<a href="https://drive.google.com/file/d/1GOHxcJju4pkHeFBdgIA2utAHYYQFP2P_/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 2 Crafting Effective Policy Memos and Briefs</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Introduction to Policy Memos <span class="vid-dur">02:32</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/Qopj7LLiS1U" allowfullscreen loading="lazy" title="Introduction to Policy Memos"></iframe></div>
+<a href="https://drive.google.com/file/d/1TxlKT1FXhX0bOwpLQLpSZbi9SagpOXLB/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Components of Policy Memos <span class="vid-dur">07:47</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/ZCX4-ffTGNU" allowfullscreen loading="lazy" title="Components of Policy Memos"></iframe></div>
+<a href="https://drive.google.com/file/d/1nL2_Dd2Aswd5fmAnScmzE-dWnI0dL_Yt/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 3 Influence and Advocacy</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Regulatory Capture <span class="vid-dur">01:51</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/Y6aLBx7UGfo" allowfullscreen loading="lazy" title="Regulatory Capture"></iframe></div>
+<a href="https://drive.google.com/file/d/14S_ySLZTdXMllFq4Ftx5DwQAqMncQVKU/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Lobbying Can Also Be Positive… <span class="vid-dur">02:00</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/AY5_tvqOH8U" allowfullscreen loading="lazy" title="Lobbying Can Also Be Positive…"></iframe></div>
+<a href="https://drive.google.com/file/d/1LLatak4lxiBLUTobmTF2gNbAcOOSzXxN/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Policy Communication Summary <span class="vid-dur">02:20</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/XpT6FLhHsj8" allowfullscreen loading="lazy" title="Policy Communication Summary"></iframe></div>
+<a href="https://drive.google.com/file/d/1n7pJgzTy35NwWwi7iP6zYtNhKjs_Gseg/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Lobbying and Advocacy <span class="vid-dur">04:13</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/RjR9GJMFAlQ" allowfullscreen loading="lazy" title="Lobbying and Advocacy"></iframe></div>
+<a href="https://drive.google.com/file/d/1KUyjerp18GBAhX84cDe6cwMGzsz7qf9B/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ The Advocacy Coalition Framework <span class="vid-dur">04:28</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/4Kygc0b3hkU" allowfullscreen loading="lazy" title="The Advocacy Coalition Framework"></iframe></div>
+<a href="https://drive.google.com/file/d/1ksCYRqxqgBsDvuz9ltbekfUwhGk9oOOz/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block res-block"><h3 class="unit-hd">📚 แหล่งเรียนรู้เพิ่มเติม</h3>
+<div class="res-item"><a href="https://drive.google.com/file/d/1gnAQX_u6gv2qOfXSvI9Y7JzbC-z62vXh/view" target="_blank" class="res-link">📑 Week 9 Professor Woo&#x27;s Recommendation for Further Learning</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>Dr Woo Jun Jie_Closeup.pngHere are some additional resources I</p>
+<p>Professor Woo.png Here are some additional resources I recommend this</p>
+<p>Mask Up America – Favorite Things | Coronavirus Response | Ad</p>
+<p>Lessons learned from Taiwan and South Korea’s tech-enabled COVID-</p>
+<p>19 communications by Heidi Tworek</p>
+<p>Genres of Writing: Policy Memo by Duke Writing Studio, Duke</p>
+</div>
+</div>
+<div class="res-item"><a href="https://drive.google.com/file/d/16PNxan28kbFJV1TsvY7rFL2BPXvYh6Jq/view" target="_blank" class="res-link">📑 Week 9 Summary and Video Transcripts</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>This week, you learnt how to:</p>
+<p>Write clear and concise policy memos</p>
+<p>Explain channels for communicating programmes and goals between advocacy groups and</p>
+<p>Use data for effective public policy communication</p>
+<p>Here are some helpful downloads for this week:</p>
+</div>
+</div>
+</div>
+<div class="quiz-block">
+<h3 class="quiz-heading">🧠 แบบทดสอบหลังเรียน</h3>
+<div class="quiz-q"><div class="quiz-q-text">1. Communication ใน Policy Cycle สำคัญมากที่สุดในขั้นตอนใด?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w23-0-0"><input type="radio" name="qqw23_0" value="0" onchange="onChoose('w23',0,0,1)"> เฉพาะ Agenda-Setting</label>
+<label class="quiz-opt" id="opt-w23-0-1"><input type="radio" name="qqw23_0" value="1" onchange="onChoose('w23',0,1,1)"> ทุกขั้นตอนของ Policy Cycle</label>
+<label class="quiz-opt" id="opt-w23-0-2"><input type="radio" name="qqw23_0" value="2" onchange="onChoose('w23',0,2,1)"> เฉพาะ Implementation</label>
+<label class="quiz-opt" id="opt-w23-0-3"><input type="radio" name="qqw23_0" value="3" onchange="onChoose('w23',0,3,1)"> เฉพาะ Evaluation</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">2. Policy Memo ต่างจากรายงานธรรมดาอย่างไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w23-1-0"><input type="radio" name="qqw23_1" value="0" onchange="onChoose('w23',1,0,1)"> ยาวกว่า</label>
+<label class="quiz-opt" id="opt-w23-1-1"><input type="radio" name="qqw23_1" value="1" onchange="onChoose('w23',1,1,1)"> กระชับ มุ่งเป้า เสนอคำแนะนำชัดเจนแก่ผู้ตัดสินใจ</label>
+<label class="quiz-opt" id="opt-w23-1-2"><input type="radio" name="qqw23_1" value="2" onchange="onChoose('w23',1,2,1)"> ไม่มีข้อมูลเชิงปริมาณ</label>
+<label class="quiz-opt" id="opt-w23-1-3"><input type="radio" name="qqw23_1" value="3" onchange="onChoose('w23',1,3,1)"> ไม่ระบุผู้รับ</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">3. Advocacy Coalition Framework อธิบายว่ากลุ่มผู้สนับสนุนทำอะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w23-2-0"><input type="radio" name="qqw23_2" value="0" onchange="onChoose('w23',2,0,1)"> แข่งขันแย่งงบประมาณ</label>
+<label class="quiz-opt" id="opt-w23-2-1"><input type="radio" name="qqw23_2" value="1" onchange="onChoose('w23',2,1,1)"> รวมตัวผลักดันนโยบายที่สอดคล้องกับความเชื่อร่วม</label>
+<label class="quiz-opt" id="opt-w23-2-2"><input type="radio" name="qqw23_2" value="2" onchange="onChoose('w23',2,2,1)"> ต่อต้านรัฐบาล</label>
+<label class="quiz-opt" id="opt-w23-2-3"><input type="radio" name="qqw23_2" value="3" onchange="onChoose('w23',2,3,1)"> ล็อบบี้เพื่อตัวเอง</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">4. กรณีศึกษา Taiwan COVID-19 Communications โดดเด่นด้านใด?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w23-3-0"><input type="radio" name="qqw23_3" value="0" onchange="onChoose('w23',3,0,1)"> ปิดกั้นข้อมูล</label>
+<label class="quiz-opt" id="opt-w23-3-1"><input type="radio" name="qqw23_3" value="1" onchange="onChoose('w23',3,1,1)"> สื่อสารโปร่งใส รวดเร็ว ใช้เทคโนโลยีดิจิทัล</label>
+<label class="quiz-opt" id="opt-w23-3-2"><input type="radio" name="qqw23_3" value="2" onchange="onChoose('w23',3,2,1)"> ส่งมอบให้สื่อจัดการ</label>
+<label class="quiz-opt" id="opt-w23-3-3"><input type="radio" name="qqw23_3" value="3" onchange="onChoose('w23',3,3,1)"> ใช้เฉพาะช่องทางราชการ</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">5. Regulatory Capture หมายถึงอะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w23-4-0"><input type="radio" name="qqw23_4" value="0" onchange="onChoose('w23',4,0,1)"> การจับกุมผู้กระทำผิด</label>
+<label class="quiz-opt" id="opt-w23-4-1"><input type="radio" name="qqw23_4" value="1" onchange="onChoose('w23',4,1,1)"> หน่วยงานกำกับดูแลถูกครอบงำโดยกลุ่มผลประโยชน์ที่ควรถูกกำกับ</label>
+<label class="quiz-opt" id="opt-w23-4-2"><input type="radio" name="qqw23_4" value="2" onchange="onChoose('w23',4,2,1)"> การปฏิรูปราชการ</label>
+<label class="quiz-opt" id="opt-w23-4-3"><input type="radio" name="qqw23_4" value="3" onchange="onChoose('w23',4,3,1)"> การกำกับตลาดหุ้น</label>
+</div></div>
+<div class="quiz-result hidden" id="qr-w23"></div>
+<div class="quiz-actions">
+<button class="btn-submit" onclick="submitQuiz('w23')">ส่งคำตอบ</button>
+<button class="btn-reset" onclick="resetQuiz('w23')">เริ่มใหม่</button>
+</div></div>
+</section>
+<section id="w24" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 9 Case Study Assignment</h2>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1UgDpYQi_BR9QaCltQiGgWLqG405S8FHx/view" target="_blank" class="extra-pdf-link">📄 Required Case Study Assignment 9.4 The Pink Tax across the Globe</a></div>
+</section>
+<section id="w25" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 9 Required Case Study Assignment Solution</h2>
+</section>
+<section id="w26" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 10 Public Policy in the Digital Age</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>เทคโนโลยีดิจิทัลกำลังปฏิรูปการกำกับดูแลของรัฐ สัปดาห์นี้ครอบคลุม E-Governance Smart Cities (กรณีสิงคโปร์) ผลกระทบของ Big Data และ AI ต่อนโยบาย รวมถึง Strategic Foresight และ Scenario Planning สำหรับรับมือกับความไม่แน่นอนในอนาคต</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>In the Public Policy in the Digital Age module, Professor Woo discusses the 21st-century policy</p>
+<p>challenges arising from technology and digitalisation. He also talks about the government’s</p>
+<p>initiatives to digitalise policy processes and the application of scenario planning practices in policy-</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Analyse challenges and ethics involved in creating public policies, along with the effects of</p>
+<p>digitalisation and technology on policy processes</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Describe 21st-century policy challenges arising from technology and digitalisation</p>
+<p>2. Explain government initiatives to digitalise their policy processes</p>
+<p>3. Apply scenario planning practices to policy-making</p>
+<p>Graded activities.png Key activities Self-study activities.png Self-study</p>
+<p>Required Assignment 10.7: Singapore’s Self-Study Discussion 10.1: New-Age Tech</p>
+<p>Transition towards a Cashless Society and Its Impact on Civil Liberties</p>
+<p>Self-Study Discussion 10.2: Fake News – A</p>
+<p>Self-Study Discussion 10.3: Biometrics for</p>
+<p>Self-Study Discussion 10.4: Privacy and</p>
+<p>Self-Study Activity 10.5: Quest2030</p>
+<p>Self-Study Quiz 10.6: Module 10</p>
+</div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1vQw0S_EzNdjHdoebncy5zYs6C27Ieeki/view" target="_blank" class="extra-pdf-link">📄 Self-Study Activity 10.5 Quest2030</a></div>
+<div class="unit-block"><h3 class="unit-hd">บทนำ</h3><div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Public Policy in the Digital Age Overview <span class="vid-dur">02:39</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/37kCwKqIXrQ" allowfullscreen loading="lazy" title="Public Policy in the Digital Age Overview"></iframe></div>
+</div>
+</div></div>
+<div class="unit-block"><h3 class="unit-hd">Unit 1 Technology, Innovation and Public Policy</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Use of Technology at Different Policy Development Stages <span class="vid-dur">03:17</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/y7B28Fk9E7c" allowfullscreen loading="lazy" title="Use of Technology at Different Policy Development Stages"></iframe></div>
+<a href="https://drive.google.com/file/d/1zET0FT0GQv1NKuRfBcFoh02hePU0DBwR/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Benefits of Technology in Policy Development <span class="vid-dur">16:09</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/rMNgZAdZ1x8" allowfullscreen loading="lazy" title="Benefits of Technology in Policy Development"></iframe></div>
+<a href="https://drive.google.com/file/d/1SFA81GpadpnLcnWJq2AogBE5fBqGkkTw/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Debrief New-Age Tech and Its Impact on Civil Liberties <span class="vid-dur">01:39</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/ERlJgcJeqh4" allowfullscreen loading="lazy" title="Debrief New-Age Tech and Its Impact on Civil Liberties"></iframe></div>
+<a href="https://drive.google.com/file/d/1PK5Ds4L2dVi5V_7NjyEMoqz-ZzMexr8a/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Emerging Challenges <span class="vid-dur">04:58</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/L-5wK7aqmoA" allowfullscreen loading="lazy" title="Emerging Challenges"></iframe></div>
+<a href="https://drive.google.com/file/d/1l-8vbqqv9dXfYdXKSI9mREUohdGqwTH1/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 2 E-governance and Smart Cities</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ E-Governance <span class="vid-dur">06:15</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/jWwwii4vmh4" allowfullscreen loading="lazy" title="E-Governance"></iframe></div>
+<a href="https://drive.google.com/file/d/1ot0C-yoXxOcnLza05dwwIVoD75_SHFWw/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Case Study Singapore Smart Cities <span class="vid-dur">11:38</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/PokKNmDOjis" allowfullscreen loading="lazy" title="Case Study Singapore Smart Cities"></iframe></div>
+<a href="https://drive.google.com/file/d/1iG_dnM75m87_PFXgHt9eoSiqttfz4S7M/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 3 Strategic Foresight and Futures Thinking</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Scenario Planning Constructing Scenarios <span class="vid-dur">05:58</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/6dcDXlHHk-Q" allowfullscreen loading="lazy" title="Scenario Planning Constructing Scenarios"></iframe></div>
+<a href="https://drive.google.com/file/d/164R1tJbjnoUZBVuciusbUyCi7JvOy05d/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Public Policy in the Digital Age Summary <span class="vid-dur">02:25</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/76-NXHhCPRo" allowfullscreen loading="lazy" title="Public Policy in the Digital Age Summary"></iframe></div>
+<a href="https://drive.google.com/file/d/13ENV2fJrciVuMqnEVSwhUsETT0kGK17S/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Futures Thinking <span class="vid-dur">03:29</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/H6YADEXCRDY" allowfullscreen loading="lazy" title="Futures Thinking"></iframe></div>
+<a href="https://drive.google.com/file/d/1HZRmjqpCFd0VBIx1yj5F_2j_MfFJfGOo/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Scenario Planning Collecting Data <span class="vid-dur">04:26</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/ji7msWuEQ-M" allowfullscreen loading="lazy" title="Scenario Planning Collecting Data"></iframe></div>
+<a href="https://drive.google.com/file/d/1CL8id0mb2lO4sE5oV6QuCs21rSfi8DQZ/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+<div class="lesson-txt"><div class="lesson-lbl">📖 Self-Study Activity 10.5 Quest2030</div>
+<p>Module outcomes.png Learning Outcomes Addressed</p>
+<p>1. Apply scenario planning practices to policy-making</p>
+<p>Quest2030 is a research project by the Institute of Policy Studies which is part of the National</p>
+<p>University of Singapore. This online interactive tool, helps to explore the trends that could influence</p>
+<p>Singaporean people as the country reimagines itself for 2030. Read more about the Reimagining</p>
+<p>Singapore 2030 research project.</p>
+<p>Try the Quest2030 — a scenario-based, fun and interactive activity to share views about the</p>
+<p>future choices as the policy-makers of the country experiment with designing Singapore</p>
+</div>
+</div>
+<div class="unit-block res-block"><h3 class="unit-hd">📚 แหล่งเรียนรู้เพิ่มเติม</h3>
+<div class="res-item"><a href="https://drive.google.com/file/d/1Lkf_mOlzt90HnlcAS1eRa_90_LUpgJJ9/view" target="_blank" class="res-link">📑 Week 10 Professor Woo&#x27;s Recommendation for Further Learning</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>Dr Woo Jun Jie_Closeup.pngHere are some additional resources I</p>
+<p>Professor Woo.png Here are some additional resources I recommend this</p>
+<p>New Tech, New Threats, and New Governance Challenges: An</p>
+<p>Opportunity to Craft Smarter Responses? by Camino Kavanagh</p>
+<p>UN E-Government Knowledgebase by Department of Economic and</p>
+<p>Social Affairs, United Nations</p>
+</div>
+</div>
+<div class="res-item"><a href="https://drive.google.com/file/d/1YXVK_kdVJAkiecV30adsOIK6uQ3sSQNs/view" target="_blank" class="res-link">📑 Week 10 Summary and Video Transcripts</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>This week, you learnt how to:</p>
+<p>Describe 21st-century policy challenges arising from technology and digitalisation</p>
+<p>Explain government initiatives to digitalise their policy processes</p>
+<p>Apply scenario planning practices to policy-making</p>
+<p>Here are some helpful downloads for this week:</p>
+<p>Week 10: Video Transcripts</p>
+</div>
+</div>
+</div>
+<div class="quiz-block">
+<h3 class="quiz-heading">🧠 แบบทดสอบหลังเรียน</h3>
+<div class="quiz-q"><div class="quiz-q-text">1. Technology ถูกนำมาใช้ใน Policy Development Stages ระยะใด?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w26-0-0"><input type="radio" name="qqw26_0" value="0" onchange="onChoose('w26',0,0,1)"> เฉพาะ Implementation</label>
+<label class="quiz-opt" id="opt-w26-0-1"><input type="radio" name="qqw26_0" value="1" onchange="onChoose('w26',0,1,1)"> ทุกขั้นตอน ตั้งแต่ Agenda-Setting ถึง Evaluation</label>
+<label class="quiz-opt" id="opt-w26-0-2"><input type="radio" name="qqw26_0" value="2" onchange="onChoose('w26',0,2,1)"> เฉพาะ Evaluation</label>
+<label class="quiz-opt" id="opt-w26-0-3"><input type="radio" name="qqw26_0" value="3" onchange="onChoose('w26',0,3,1)"> เฉพาะ Communication</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">2. E-Governance คืออะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w26-1-0"><input type="radio" name="qqw26_1" value="0" onchange="onChoose('w26',1,0,1)"> การเลือกตั้งออนไลน์</label>
+<label class="quiz-opt" id="opt-w26-1-1"><input type="radio" name="qqw26_1" value="1" onchange="onChoose('w26',1,1,1)"> การใช้ ICT เพิ่มประสิทธิภาพและโปร่งใสของภาครัฐ</label>
+<label class="quiz-opt" id="opt-w26-1-2"><input type="radio" name="qqw26_1" value="2" onchange="onChoose('w26',1,2,1)"> ระบบ cybersecurity</label>
+<label class="quiz-opt" id="opt-w26-1-3"><input type="radio" name="qqw26_1" value="3" onchange="onChoose('w26',1,3,1)"> แอปมือถือกระทรวง</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">3. Singapore Smart Cities แสดงให้เห็นอะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w26-2-0"><input type="radio" name="qqw26_2" value="0" onchange="onChoose('w26',2,0,1)"> การพัฒนาอาวุธ AI</label>
+<label class="quiz-opt" id="opt-w26-2-1"><input type="radio" name="qqw26_2" value="1" onchange="onChoose('w26',2,1,1)"> การใช้เทคโนโลยีสร้างเมืองที่มีประสิทธิภาพและยั่งยืน</label>
+<label class="quiz-opt" id="opt-w26-2-2"><input type="radio" name="qqw26_2" value="2" onchange="onChoose('w26',2,2,1)"> ปัญหาความเหลื่อมล้ำดิจิทัล</label>
+<label class="quiz-opt" id="opt-w26-2-3"><input type="radio" name="qqw26_2" value="3" onchange="onChoose('w26',2,3,1)"> การควบคุมประชาชน</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">4. Scenario Planning ต้องทำขั้นตอนใดก่อน?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w26-3-0"><input type="radio" name="qqw26_3" value="0" onchange="onChoose('w26',3,0,1)"> Constructing Scenarios</label>
+<label class="quiz-opt" id="opt-w26-3-1"><input type="radio" name="qqw26_3" value="1" onchange="onChoose('w26',3,1,1)"> Collecting Data และวิเคราะห์แนวโน้ม</label>
+<label class="quiz-opt" id="opt-w26-3-2"><input type="radio" name="qqw26_3" value="2" onchange="onChoose('w26',3,2,1)"> นำเสนอผล</label>
+<label class="quiz-opt" id="opt-w26-3-3"><input type="radio" name="qqw26_3" value="3" onchange="onChoose('w26',3,3,1)"> ตัดสินใจนโยบาย</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">5. Futures Thinking ช่วยผู้กำหนดนโยบายอย่างไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w26-4-0"><input type="radio" name="qqw26_4" value="0" onchange="onChoose('w26',4,0,1)"> ทำนายอนาคตได้แน่นอน</label>
+<label class="quiz-opt" id="opt-w26-4-1"><input type="radio" name="qqw26_4" value="1" onchange="onChoose('w26',4,1,1)"> เตรียมรับมือความไม่แน่นอนโดยมองภาพอนาคตหลายแบบ</label>
+<label class="quiz-opt" id="opt-w26-4-2"><input type="radio" name="qqw26_4" value="2" onchange="onChoose('w26',4,2,1)"> ลดความเสี่ยงการเมือง</label>
+<label class="quiz-opt" id="opt-w26-4-3"><input type="radio" name="qqw26_4" value="3" onchange="onChoose('w26',4,3,1)"> ประหยัดงบประมาณ</label>
+</div></div>
+<div class="quiz-result hidden" id="qr-w26"></div>
+<div class="quiz-actions">
+<button class="btn-submit" onclick="submitQuiz('w26')">ส่งคำตอบ</button>
+<button class="btn-reset" onclick="resetQuiz('w26')">เริ่มใหม่</button>
+</div></div>
+</section>
+<section id="w27" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 10 Case Study Assignments</h2>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1OT1AUdEOGCt-ZY_QeslGy_7C78zrPest/view" target="_blank" class="extra-pdf-link">📄 Required Case Study Assignment 10.7 Singapore’s Transition towards a Cashless Society</a></div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1ATB4u66GCZCJCDIVtuWtUADO0UtrXjrN/view" target="_blank" class="extra-pdf-link">📄 Self-Study Case Follow-Up Assignment 10.8 Digitalisation of Services</a></div>
+</section>
+<section id="w28" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 10 Required Case Study Assignment Solution</h2>
+</section>
+<section id="w29" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 11 Public policy with AI</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>สัปดาห์นี้เจาะลึกการนำ AI มาเพิ่มประสิทธิภาพกระบวนการนำนโยบายไปปฏิบัติ เปรียบเทียบแนวทางของรัฐบาลต่างๆ ในการใช้ AI อัตโนมัติกระบวนการราชการ พร้อมวิเคราะห์ความสำเร็จและข้อควรระวังจากตัวอย่างจริง</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>Learn how AI streamlines policy implementation processes. This week compares global approaches</p>
+<p>and tools, demonstrating how AI optimizes and automates policy execution.</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Evaluate policies using quantitative analysis techniques, impact evaluation and cost-benefit</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Understand how AI enhances policy implementation processes (e.g. AI governance</p>
+<p>frameworks for transparency and accountability); and identify challenges and risks in</p>
+<p>integrating AI into government operations (e.g. concerns in AI in automating processes and</p>
+<p>workforce implications of AI in public service).</p>
+<p>2. Look at AI chatbot platforms like Dialogflow for demo purposes and process automation tools</p>
+<p>Graded activities.png Key Topics</p>
+<p>Automating implementation process with AI</p>
+<p>Comparison of various policy instrument tools adopted by countries</p>
+<p>All the above activities should be completed by Tuesday, December 23, 2025, by 16:29 SGT.</p>
+<p>Please use this Q&amp;A Discussion Board to post your questions and reply to other participants as</p>
+<p>you engage with the material in this module. Your Programme Leader will moderate this forum to</p>
+<p>respond to your content-related questions. This discussion board may also assist you in your</p>
+<p>preparation for office hours. We suggest you bookmark this page and return to it often.</p>
+</div>
+</section>
+<section id="w30" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 12 Leadership and Ethics for Public Policy Makers</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>ภาวะผู้นำที่มีจริยธรรมเป็นรากฐานของนโยบายที่ดี สัปดาห์นี้ศึกษา Public Sector Leadership, Stakeholder Mapping, หลักจริยธรรมภาครัฐ และ Empathetic Leadership โดยใช้ New Zealand Public Service Code of Conduct เป็นตัวอย่างความโปร่งใสและรับผิดชอบ</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>In the Leadership and Ethics for Public Policy Makers module, Professor Woo discusses the</p>
+<p>foundations of public sector leadership and the importance of ethics in public sector leadership. He</p>
+<p>also explains best practices in stakeholder management.</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Analyse challenges and ethics involved in creating public policies, along with the effects of</p>
+<p>digitalisation and technology on policy processes</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Explain the foundations of public sector leadership</p>
+<p>2. Describe the importance of ethics in public sector leadership</p>
+<p>3. Apply best practices in stakeholder management</p>
+<p>Graded activities.png Key activities Self-study activities.png Self-study</p>
+<p>Required Case Study Assignment 12.7: Self-Study Discussion 12.1: Evolution of</p>
+<p>Indonesia&#x27;s High Speed Rail (HSR) Project Public Sector Leadership</p>
+<p>Self-Study Discussion 12.2: Public Sector</p>
+<p>Leadership vs. Private Sector Leadership</p>
+<p>Self-Study Discussion 12.3: Stakeholders</p>
+<p>Self-Study Discussion 12.4: Nurturing</p>
+<p>Ethical Leadership in Public Sector</p>
+</div>
+<div class="unit-block"><h3 class="unit-hd">บทนำ</h3><div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Leadership and Ethics for Public Policy Makers Overview <span class="vid-dur">03:08</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/Ubsddw-sAiY" allowfullscreen loading="lazy" title="Leadership and Ethics for Public Policy Makers Overview"></iframe></div>
+</div>
+</div></div>
+<div class="unit-block"><h3 class="unit-hd">Unit 1 Public Sector Leadership</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Leadership <span class="vid-dur">02:27</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/c-woLfPBBUo" allowfullscreen loading="lazy" title="Leadership"></iframe></div>
+<a href="https://drive.google.com/file/d/1lllZDWRu_uZD7Ae1R_LtZ9wYEsoK2gvP/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Public Sector Leadership <span class="vid-dur">04:16</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/NlPEYiS2R7U" allowfullscreen loading="lazy" title="Public Sector Leadership"></iframe></div>
+<a href="https://drive.google.com/file/d/1uA6nZYUOC1eEy_nRGAGHoDsJnhpYvXgP/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Models and Approaches to Public Sector Leadership <span class="vid-dur">06:29</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/qhXBY3xwOE8" allowfullscreen loading="lazy" title="Models and Approaches to Public Sector Leadership"></iframe></div>
+<a href="https://drive.google.com/file/d/1iDfajrmShwhTPshRt_Vgb1pEz5UjC1kB/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Challenges in Public Sector Leadership <span class="vid-dur">03:59</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/_VhS23rBY24" allowfullscreen loading="lazy" title="Challenges in Public Sector Leadership"></iframe></div>
+<a href="https://drive.google.com/file/d/1DeHlMkEtqS1RfhvD-_tAU_inQw6OF-o0/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Leadership and Institutions <span class="vid-dur">07:40</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/0smG2sE-s_M" allowfullscreen loading="lazy" title="Leadership and Institutions"></iframe></div>
+<a href="https://drive.google.com/file/d/1R-wJo_Gdtj8UAQRJ32bxsSaPcFRIs-B8/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Debrief Public Sector Leadership vs. Private Sector Leadership <span class="vid-dur">01:41</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/5DH1bUPJryY" allowfullscreen loading="lazy" title="Debrief Public Sector Leadership vs. Private Sector Leadership"></iframe></div>
+<a href="https://drive.google.com/file/d/1HjIn25H3xp_vuXZ_snJzHT1xHab7XxtU/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 2 Stakeholder Management</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Managing Stakeholders <span class="vid-dur">07:09</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/YQuQyUt4eE4" allowfullscreen loading="lazy" title="Managing Stakeholders"></iframe></div>
+<a href="https://drive.google.com/file/d/1hKgW5Px_SjPvFFIp_AJOD2_WxKncuUni/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Stakeholder Mapping <span class="vid-dur">09:02</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/oV-p9DnhTzw" allowfullscreen loading="lazy" title="Stakeholder Mapping"></iframe></div>
+<a href="https://drive.google.com/file/d/1RnLrUNB4xzp7MNrYnJp_Tt1KHVjC4j_M/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Debrief Stakeholders Mapping <span class="vid-dur">03:14</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/jkJYbMTpx-U" allowfullscreen loading="lazy" title="Debrief Stakeholders Mapping"></iframe></div>
+<a href="https://drive.google.com/file/d/1aSNgQA8cb85hZjizHOfoZMKg_qCIR-OR/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block"><h3 class="unit-hd">Unit 3 Ethics and Leadership</h3>
+<div class="vid-grid">
+<div class="video-card">
+<div class="vid-title">▶ Importance of Ethics in Public Sector Leadership <span class="vid-dur">05:44</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/PlLEJy_VbXc" allowfullscreen loading="lazy" title="Importance of Ethics in Public Sector Leadership"></iframe></div>
+<a href="https://drive.google.com/file/d/1WdnDTAXzX4VmEkb0-43R7amS21ZLa35B/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Traits of Ethical Leadership <span class="vid-dur">02:23</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/pmvwRpL3I6E" allowfullscreen loading="lazy" title="Traits of Ethical Leadership"></iframe></div>
+<a href="https://drive.google.com/file/d/1m10YVyZW-R3oU1i951xg3_jk3x09fMhY/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Empathetic Leadership <span class="vid-dur">02:59</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/97xQefUk-ic" allowfullscreen loading="lazy" title="Empathetic Leadership"></iframe></div>
+<a href="https://drive.google.com/file/d/1ED7EMDC-krkE-uDRf4DsuzjJXyXeh-g4/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Public Service Code of Conduct <span class="vid-dur">03:04</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/kdUr_8FeaVs" allowfullscreen loading="lazy" title="Public Service Code of Conduct"></iframe></div>
+<a href="https://drive.google.com/file/d/1oF6PVSSEfLxGVsfCTHiPqcnUrs-LCHo_/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Case Study New Zealand Public Service Code of Conduct <span class="vid-dur">04:50</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/9YLqqtkypoM" allowfullscreen loading="lazy" title="Case Study New Zealand Public Service Code of Conduct"></iframe></div>
+<a href="https://drive.google.com/file/d/1ewshPUCCh3nm9FZM6I_vhxulwD4F0ci0/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Leadership and Ethics for Public Policy Makers Summary <span class="vid-dur">02:38</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/qhS7z9EQVQI" allowfullscreen loading="lazy" title="Leadership and Ethics for Public Policy Makers Summary"></iframe></div>
+<a href="https://drive.google.com/file/d/1COIkgABh7m8Ae7_z8yRMMvx9swR-geGU/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+<div class="video-card">
+<div class="vid-title">▶ Programme Summary <span class="vid-dur">12:26</span></div>
+<div class="yt-embed"><iframe src="https://www.youtube.com/embed/MR1agqNV1Wk" allowfullscreen loading="lazy" title="Programme Summary"></iframe></div>
+<a href="https://drive.google.com/file/d/1mUNkt6gX8Wf5XTciMEDrQRGKi0nbygNH/view" target="_blank" class="pdf-link">📄 เปิด PDF ประกอบ (Drive)</a>
+</div>
+</div>
+</div>
+<div class="unit-block res-block"><h3 class="unit-hd">📚 แหล่งเรียนรู้เพิ่มเติม</h3>
+<div class="res-item"><a href="https://drive.google.com/file/d/1DNfoXN3q_7xcuvlFr_hMnX7ezcvLdPAu/view" target="_blank" class="res-link">📑 Week 12 Professor Woo&#x27;s Recommendation for Further Learning</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>Dr Woo Jun Jie_Closeup.pngHere are some additional resources I</p>
+<p>Professor Woo.png Here are some additional resources I recommend this</p>
+<p>Public Sector Leadership for the 21st Century by OECD</p>
+<p>New Zealand Public Service Code of Conduct</p>
+<p>Friends to Grow and Foes to Know: Using a Stakeholder Matrix to</p>
+<p>Identify Management Strategies for Convention and Visitors Bureaus</p>
+</div>
+</div>
+<div class="res-item"><a href="https://drive.google.com/file/d/1K-vcz9bD4DOlhg5IrXVIZ_zW0cHSTO0W/view" target="_blank" class="res-link">📑 Week 12 Summary and Video Transcripts</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>This week, you learnt how to:</p>
+<p>Explain the foundations of public sector leadership.</p>
+<p>Describe the importance of ethics in public sector leadership.</p>
+<p>Apply best practices in stakeholder management.</p>
+<p>Here are some helpful downloads for this week:</p>
+<p>Week 12: Video Transcripts</p>
+</div>
+</div>
+</div>
+<div class="quiz-block">
+<h3 class="quiz-heading">🧠 แบบทดสอบหลังเรียน</h3>
+<div class="quiz-q"><div class="quiz-q-text">1. Public Sector Leadership ต่างจาก Private Sector ด้านใดหลัก?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w30-0-0"><input type="radio" name="qqw30_0" value="0" onchange="onChoose('w30',0,0,1)"> ไม่แตกต่าง</label>
+<label class="quiz-opt" id="opt-w30-0-1"><input type="radio" name="qqw30_0" value="1" onchange="onChoose('w30',0,1,1)"> ต้องตอบสนองสาธารณะและรับผิดชอบต่อพลเมือง ไม่ใช่แค่ผู้ถือหุ้น</label>
+<label class="quiz-opt" id="opt-w30-0-2"><input type="radio" name="qqw30_0" value="2" onchange="onChoose('w30',0,2,1)"> เงินเดือนสูงกว่า</label>
+<label class="quiz-opt" id="opt-w30-0-3"><input type="radio" name="qqw30_0" value="3" onchange="onChoose('w30',0,3,1)"> มีอำนาจมากกว่า</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">2. Stakeholder Mapping ช่วยผู้นำนโยบายอย่างไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w30-1-0"><input type="radio" name="qqw30_1" value="0" onchange="onChoose('w30',1,0,1)"> วาดแผนผังองค์กร</label>
+<label class="quiz-opt" id="opt-w30-1-1"><input type="radio" name="qqw30_1" value="1" onchange="onChoose('w30',1,1,1)"> ระบุผู้มีส่วนได้เสีย ความสนใจ และระดับอิทธิพลแต่ละกลุ่ม</label>
+<label class="quiz-opt" id="opt-w30-1-2"><input type="radio" name="qqw30_1" value="2" onchange="onChoose('w30',1,2,1)"> จัดสรรงบประมาณ</label>
+<label class="quiz-opt" id="opt-w30-1-3"><input type="radio" name="qqw30_1" value="3" onchange="onChoose('w30',1,3,1)"> ออกกฎหมาย</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">3. New Zealand Public Service Code of Conduct เน้นคุณค่าใด?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w30-2-0"><input type="radio" name="qqw30_2" value="0" onchange="onChoose('w30',2,0,1)"> ประสิทธิภาพเท่านั้น</label>
+<label class="quiz-opt" id="opt-w30-2-1"><input type="radio" name="qqw30_2" value="1" onchange="onChoose('w30',2,1,1)"> ความซื่อสัตย์ ความเป็นกลาง และการให้บริการที่ดี</label>
+<label class="quiz-opt" id="opt-w30-2-2"><input type="radio" name="qqw30_2" value="2" onchange="onChoose('w30',2,2,1)"> การแข่งขันกับเอกชน</label>
+<label class="quiz-opt" id="opt-w30-2-3"><input type="radio" name="qqw30_2" value="3" onchange="onChoose('w30',2,3,1)"> การลดกำลังคน</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">4. Leadership and Institutions มีความสัมพันธ์กันอย่างไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w30-3-0"><input type="radio" name="qqw30_3" value="0" onchange="onChoose('w30',3,0,1)"> ไม่เกี่ยวกัน</label>
+<label class="quiz-opt" id="opt-w30-3-1"><input type="radio" name="qqw30_3" value="1" onchange="onChoose('w30',3,1,1)"> ผู้นำที่ดีเสริมความแข็งแกร่งสถาบัน และสถาบันกำหนดบทบาทผู้นำ</label>
+<label class="quiz-opt" id="opt-w30-3-2"><input type="radio" name="qqw30_3" value="2" onchange="onChoose('w30',3,2,1)"> สถาบันมีอำนาจเหนือกว่าเสมอ</label>
+<label class="quiz-opt" id="opt-w30-3-3"><input type="radio" name="qqw30_3" value="3" onchange="onChoose('w30',3,3,1)"> ผู้นำสร้างสถาบันใหม่ทุกครั้ง</label>
+</div></div>
+<div class="quiz-q"><div class="quiz-q-text">5. Empathetic Leadership ในภาครัฐหมายถึงอะไร?</div><div class="quiz-opts">
+<label class="quiz-opt" id="opt-w30-4-0"><input type="radio" name="qqw30_4" value="0" onchange="onChoose('w30',4,0,1)"> ยอมตามทุกข้อเรียกร้อง</label>
+<label class="quiz-opt" id="opt-w30-4-1"><input type="radio" name="qqw30_4" value="1" onchange="onChoose('w30',4,1,1)"> เข้าใจและคำนึงผลกระทบนโยบายต่อประชาชนกลุ่มต่างๆ</label>
+<label class="quiz-opt" id="opt-w30-4-2"><input type="radio" name="qqw30_4" value="2" onchange="onChoose('w30',4,2,1)"> หลีกเลี่ยงการตัดสินใจยาก</label>
+<label class="quiz-opt" id="opt-w30-4-3"><input type="radio" name="qqw30_4" value="3" onchange="onChoose('w30',4,3,1)"> มอบอำนาจให้ผู้อื่นทั้งหมด</label>
+</div></div>
+<div class="quiz-result hidden" id="qr-w30"></div>
+<div class="quiz-actions">
+<button class="btn-submit" onclick="submitQuiz('w30')">ส่งคำตอบ</button>
+<button class="btn-reset" onclick="resetQuiz('w30')">เริ่มใหม่</button>
+</div></div>
+</section>
+<section id="w31" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 12 Case Study Assignment</h2>
+<div class="extra-card"><a href="https://drive.google.com/file/d/11-0IV95_bPzPWWToGTyY7WrZG1ccOHYK/view" target="_blank" class="extra-pdf-link">📄 Required Case Study Assignment 12.7 Indonesia&#x27;s High Speed Rail (HSR) Project</a></div>
+</section>
+<section id="w32" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 12 Required Case Study Assignment Solution</h2>
+</section>
+<section id="w33" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 13 AI Future, Risks and Governance</h2>
+<div class="thai-sum"><div class="thai-sum-lbl">🇹🇭 สรุปเนื้อหาภาษาไทย</div><p>AI มาพร้อมทั้งศักยภาพและความเสี่ยง สัปดาห์สุดท้ายสำรวจอนาคต AI ประเด็นความเป็นส่วนตัว ความมั่นคงทางไซเบอร์ และธรรมาภิบาล AI รวมถึงกรอบการกำกับดูแลระดับโลก เพื่อช่วยผู้กำหนดนโยบายออกแบบนโยบายที่สมดุลระหว่างนวัตกรรมและการคุ้มครองสังคม</p></div>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>AI brings immense potential but also significant challenges. This module explores privacy, security,</p>
+<p>and governance issues in an AI-powered world, equipping you to address future risks while</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Analyse challenges and ethics involved in creating public policies, along with the effects of</p>
+<p>digitalisation and technology on policy processes</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Explore the potential of AI in shaping future public policies (e.g. autonomous systems and</p>
+<p>deep learning advancements); and understand ethical risks, privacy concerns (e.g. bias,</p>
+<p>surveillance and job replacement), and governance strategies (national and international</p>
+<p>2. Look at governance scenario simulators like AI Ethics Lab tools.</p>
+<p>Graded activities.png Key Topics</p>
+<p>Addressing future challenges with AI</p>
+<p>Privacy and security considerations in an AI-powered sector</p>
+<p>All the above activities should be completed by January 13, 2026, 16:29 SGT.</p>
+<p>Please use this Q&amp;A Discussion Board to post your questions and reply to other participants as</p>
+<p>you engage with the material in this module. Your Programme Leader will moderate this forum to</p>
+<p>respond to your content-related questions. This discussion board may also assist you in your</p>
+<p>preparation for office hours. We suggest you bookmark this page and return to it often.</p>
+</div>
+<div class="unit-block res-block"><h3 class="unit-hd">📚 แหล่งเรียนรู้เพิ่มเติม</h3>
+<div class="res-item"><a href="https://drive.google.com/file/d/1xlkEjG3ipqFYvPOboA8xaYNEDBGU2gIV/view" target="_blank" class="res-link">📑 Week 13 Additional Reading Resources</a>
+<div class="lesson-txt" style="margin-top:6px">
+<p>1. Governance Frameworks for Ethical AI Deployment in Public Sector Services - Journals -</p>
+<p>Master Educational Services, Vasant Vihar, Delhi,</p>
+<p>This publication examines the intersection of AI ethics and public administration, proposing a value-</p>
+<p>based framework to guide the ethical deployment of AI in public services. It emphasizes the</p>
+<p>importance of aligning AI initiatives with democratic principles and societal well-being, ensuring that</p>
+<p>technological advancements serve the public interest without compromising ethical standards.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="w34" class="week-sec" style="display:none">
+<h2 class="week-hd">Week 14 and 15 Capstone Project</h2>
+<div class="intro-card"><div class="intro-lbl">📋 บทนำสัปดาห์</div>
+<p>The Capstone Project is a culminating assignment that allows you to demonstrate your mastery of</p>
+<p>the key concepts and skills covered in this programme. In this project, you are required to analyse a</p>
+<p>policy issue and craft policy recommendations.</p>
+<p>Course goals.pngProgramme learning outcomes addressed in this module:</p>
+<p>Formulate public policies by using a design-centred approach while being sensitive to the</p>
+<p>complex political and societal environment</p>
+<p>Evaluate policies using quantitative analysis techniques, impact evaluation and cost-benefit</p>
+<p>Build effective policy communications using data, memos and briefs</p>
+<p>Module outcomes.pngModule learning outcomes achieved by this module’s learning</p>
+<p>1. Perform a cost-benefit analysis of existing policies</p>
+<p>2. Identify stakeholders in a policy decision</p>
+<p>3. Identify stakeholder engagement channels</p>
+<p>4. Write a clear and concise policy memo</p>
+<p>5. Provide policy recommendations based on a cost-benefit analysis and stakeholder analysis</p>
+<p>Graded activities.png Key activity</p>
+<p>Required Capstone Project: Analyse a Public Policy Issue and Craft Policy Recommendations</p>
+<p>All the above activities should be completed by January 27, 2026.</p>
+<p>Please use this Q&amp;A Discussion Board to post your questions and reply to other participants as</p>
+</div>
+<div class="extra-card"><a href="https://drive.google.com/file/d/1lA2tj930vkrmlHJKm-Sj7KdHbodyYpLR/view" target="_blank" class="extra-pdf-link">📄 Required Project Analyse a Public Policy Issue and Craft Policy Recommendations</a></div>
+</section>
+  <footer>🔒 สำหรับการใช้งานภายในเท่านั้น · Internal Use Only · NUS Public Policy with AI</footer>
 </main>
-
 <script>
-const L = [
-  {id:0,num:"บทที่ 1",color:"teal",
-   title:"รากฐานและองค์ประกอบของนโยบายสาธารณะ",
-   desc:"นโยบายสาธารณะคือสหวิทยาการที่ผสมผสานรัฐศาสตร์ เศรษฐศาสตร์ สังคมวิทยา และจิตวิทยา",
-   content:`<p><strong>นโยบายสาธารณะ (Public Policy)</strong> คือชุดการตัดสินใจและการกระทำของรัฐบาลที่มุ่งแก้ไขปัญหาของสังคมหรือสร้างประโยชน์ให้แก่สาธารณะ ไม่ใช่แค่การออกกฎหมาย แต่รวมถึงการไม่ตัดสินใจ (inaction) ด้วย ซึ่งในบางกรณีก็ถือเป็นนโยบายเช่นกัน</p>
-   <p>นโยบายสาธารณะเป็นสหวิทยาการที่ดึงองค์ความรู้จากหลายสาขา — <em>รัฐศาสตร์</em> อธิบายว่าอำนาจทำงานอย่างไร, <em>เศรษฐศาสตร์</em> ช่วยประเมินความคุ้มค่า, <em>สังคมวิทยา</em> อธิบายพฤติกรรมกลุ่ม, และ <em>จิตวิทยา</em> ช่วยออกแบบ Nudges ที่เปลี่ยนพฤติกรรมโดยไม่บังคับ</p>
-   <p><strong>องค์ประกอบหลัก 4 ส่วนของนโยบาย</strong></p>
-   <table style="width:100%;border-collapse:collapse;font-size:.83rem;margin:.5rem 0">
-     <tr style="background:#dbeafe"><th style="padding:.45rem .7rem;text-align:left;border:1px solid #bfdbfe">องค์ประกอบ</th><th style="padding:.45rem .7rem;text-align:left;border:1px solid #bfdbfe">ความหมาย</th><th style="padding:.45rem .7rem;text-align:left;border:1px solid #bfdbfe">ตัวอย่าง</th></tr>
-     <tr><td style="padding:.4rem .7rem;border:1px solid #e5e7eb"><strong>ปัญหา (Problems)</strong></td><td style="padding:.4rem .7rem;border:1px solid #e5e7eb">สิ่งที่สังคมต้องการแก้ไข ซึ่งมักมีการนิยามต่างกันตามมุมมองของแต่ละกลุ่ม</td><td style="padding:.4rem .7rem;border:1px solid #e5e7eb">ฝุ่น PM2.5 ในกรุงเทพฯ</td></tr>
-     <tr style="background:#f9fafb"><td style="padding:.4rem .7rem;border:1px solid #e5e7eb"><strong>ทางออก (Solutions)</strong></td><td style="padding:.4rem .7rem;border:1px solid #e5e7eb">เครื่องมือหรือมาตรการที่รัฐใช้ตอบโจทย์ปัญหา อาจเป็นกฎหมาย เงิน หรือข้อมูล</td><td style="padding:.4rem .7rem;border:1px solid #e5e7eb">มาตรฐานไอเสียรถยนต์ Euro 5</td></tr>
-     <tr><td style="padding:.4rem .7rem;border:1px solid #e5e7eb"><strong>ตัวแสดง (Actors)</strong></td><td style="padding:.4rem .7rem;border:1px solid #e5e7eb">บุคคลหรือกลุ่มที่มีส่วนได้ส่วนเสียและมีอิทธิพลต่อนโยบาย</td><td style="padding:.4rem .7rem;border:1px solid #e5e7eb">กระทรวงอุตสาหกรรม, NGO สิ่งแวดล้อม, ผู้ผลิตรถยนต์</td></tr>
-     <tr style="background:#f9fafb"><td style="padding:.4rem .7rem;border:1px solid #e5e7eb"><strong>สถาบัน (Institutions)</strong></td><td style="padding:.4rem .7rem;border:1px solid #e5e7eb">กฎกติกาทั้งที่เป็นลายลักษณ์อักษร (กฎหมาย) และไม่เป็นทางการ (วัฒนธรรม, ค่านิยม)</td><td style="padding:.4rem .7rem;border:1px solid #e5e7eb">กฎหมายสิ่งแวดล้อม, วัฒนธรรมองค์กรของราชการ</td></tr>
-   </table>
-   <p><strong>เป้าหมายหลักของนโยบายสาธารณะ</strong></p>
-   <ul>
-     <li><strong>การให้บริการสาธารณะ (Public Service Delivery):</strong> รัฐจัดหาสิ่งที่ตลาดไม่สามารถทำได้อย่างทั่วถึง เช่น การศึกษาฟรี โรงพยาบาลรัฐ ถนนสาธารณะ — เพื่อสร้าง <em>คุณค่าสาธารณะ (Public Value)</em> ที่ประชาชนทุกคนเข้าถึงได้</li>
-     <li><strong>การจัดสรรทรัพยากรใหม่ (Redistribution):</strong> ลดความเหลื่อมล้ำผ่านระบบภาษีก้าวหน้า (เก็บจากคนรวยมากกว่า) และนำไปจ่ายเป็นสวัสดิการให้คนที่ต้องการความช่วยเหลือ เช่น บัตรสวัสดิการแห่งรัฐ</li>
-     <li><strong>การกำกับดูแล (Regulation):</strong> กำหนดขอบเขตว่าทำอะไรได้หรือไม่ได้ เช่น กฎหมายแรงงานกำหนดชั่วโมงทำงานสูงสุด หรือกฎหมายอาหารที่ห้ามใช้สารปนเปื้อน</li>
-     <li><strong>การปรับเปลี่ยนพฤติกรรม (Shaping Behavior / Nudges):</strong> แทนที่จะบังคับ รัฐออกแบบ "สภาพแวดล้อมการตัดสินใจ" ให้ประชาชนเลือกสิ่งที่ดีกว่าโดยอัตโนมัติ เช่น การวางผักผลไม้ไว้ที่ระดับสายตาในโรงอาหาร หรือตั้งค่า default ให้บริจาคอวัยวะโดยอัตโนมัติ</li>
-   </ul>
-   <blockquote>"นโยบายสาธารณะที่ดีไม่ใช่แค่การออกกฎหมาย แต่คือการเข้าใจว่ามนุษย์ตัดสินใจอย่างไรและออกแบบระบบที่ช่วยให้ตัดสินใจดีขึ้น"</blockquote>`,
-   concepts:["Public Policy","Public Value","Policy Problems","Policy Solutions","Policy Actors","Policy Institutions","Redistribution","Nudges","Evidence-based Policy"],
-   quiz:[
-     {q:"นโยบายสาธารณะประกอบด้วยองค์ประกอบหลักกี่ส่วน?",opts:["2 ส่วน","3 ส่วน","4 ส่วน","5 ส่วน"],ans:2,exp:"นโยบายสาธารณะประกอบด้วย 4 ส่วน ได้แก่ ปัญหา (Problems), ทางออก (Solutions), ตัวแสดง (Actors) และ สถาบัน (Institutions)"},
-     {q:"สถาบัน (Institutions) ในเชิงนโยบายสาธารณะหมายถึงอะไร?",opts:["อาคารและสถานที่ของรัฐ","กฎเกณฑ์ทั้งทางการและไม่เป็นทางการที่กำหนดพฤติกรรม","หน่วยงานราชการ","รัฐวิสาหกิจ"],ans:1,exp:"สถาบันคือกฎเกณฑ์ทั้งที่เป็นทางการ (กฎหมาย) และไม่เป็นทางการ (วัฒนธรรม) ที่หล่อหลอมพฤติกรรม"},
-     {q:"การปรับเปลี่ยนพฤติกรรม (Shaping Behavior) ใช้เครื่องมือใด?",opts:["กฎหมายบังคับ","การสะกิด (Nudges)","ภาษีสูง","การลงโทษ"],ans:1,exp:"Nudges คือการสะกิดพฤติกรรมโดยไม่บังคับ ให้ประชาชนตัดสินใจในทางที่ดีต่อสังคม"},
-     {q:"เป้าหมายใดมุ่งเน้นการแบ่งปันทรัพยากรผ่านระบบภาษีและสวัสดิการสังคม?",opts:["Public Service Delivery","Redistribution","Regulation","Shaping Behavior"],ans:1,exp:"Redistribution คือการจัดสรรทรัพยากรใหม่ผ่านระบบภาษีและนโยบายสวัสดิการสังคม"},
-     {q:"นโยบายสาธารณะเป็นสหวิทยาการที่ผสมผสานศาสตร์ใดบ้าง?",opts:["เฉพาะรัฐศาสตร์และกฎหมาย","รัฐศาสตร์ เศรษฐศาสตร์ สังคมวิทยา และจิตวิทยา","เฉพาะเศรษฐศาสตร์และสถิติ","วิทยาศาสตร์และเทคโนโลยี"],ans:1,exp:"นโยบายสาธารณะผสมผสานรัฐศาสตร์ เศรษฐศาสตร์ สังคมวิทยา และจิตวิทยาเข้าด้วยกัน"}
-   ]},
+const QA={"w5": [1, 1, 3, 1, 1], "w8": [1, 2, 1, 1, 1], "w12": [2, 1, 1, 0, 2], "w15": [1, 1, 1, 1, 1], "w19": [1, 1, 1, 1, 1], "w23": [1, 1, 1, 1, 1], "w26": [1, 1, 1, 1, 1], "w30": [1, 1, 1, 1, 1]};
+const visited=new Set(JSON.parse(localStorage.getItem('pp_v')||'[]'));
+const scores=JSON.parse(localStorage.getItem('pp_s')||'{}');
 
-  {id:1,num:"บทที่ 2",color:"pink",
-   title:"ปัญหาที่ซับซ้อน (Wicked Problems)",
-   desc:"ปัญหาที่นิยามยาก ไม่มีคำตอบที่สมบูรณ์ และการแก้ไขหนึ่งอาจสร้างปัญหาใหม่",
-   content:`<p>ปัญหาส่วนใหญ่ในชีวิตประจำวันมีคำตอบที่ชัดเจน เช่น "จะซ่อมสะพานที่พัง" — แต่ปัญหาทางนโยบายสังคมส่วนใหญ่ไม่เป็นอย่างนั้น Rittel และ Webber (1973) เรียกปัญหาเหล่านี้ว่า <strong>"Wicked Problems"</strong> — ปัญหาที่ "ร้ายกาจ" เพราะยิ่งพยายามแก้ยิ่งซับซ้อน</p>
-   <p><strong>ลักษณะสำคัญ 3 ข้อของ Wicked Problems</strong></p>
-   <ul>
-     <li><strong>นิยามไม่ชัดเจน (Ill-defined):</strong> แต่ละกลุ่มนิยาม "ปัญหา" ต่างกัน เช่น ปัญหาความยากจน — นักเศรษฐศาสตร์มองว่าคือรายได้ต่ำ, นักสังคมสงเคราะห์มองว่าคือการขาดโอกาส, นักการเมืองมองว่าคือนโยบายสวัสดิการที่ผิดพลาด</li>
-     <li><strong>เป็นอาการของปัญหาที่ลึกกว่า:</strong> รถติดในกรุงเทพฯ ดูเหมือนเป็นปัญหาจราจร แต่แท้จริงคืออาการของการวางผังเมืองที่ผิดพลาด, ระบบขนส่งมวลชนไม่เพียงพอ และวัฒนธรรมการใช้รถส่วนตัว</li>
-     <li><strong>ไม่มีคำตอบที่ "ถูก" หรือ "ผิด":</strong> การล็อกดาวน์ช่วง COVID-19 ช่วยลดการติดเชื้อ แต่ทำลายเศรษฐกิจและสุขภาพจิต — ไม่มีคำตอบที่สมบูรณ์ และผลกระทบมักย้อนกลับไม่ได้ (<em>One-shot effort</em>)</li>
-   </ul>
-   <p><strong>วิธีรับมือ Wicked Problems</strong></p>
-   <ul>
-     <li><strong>พหุภาคีมีส่วนร่วม (Multi-stakeholder):</strong> ดึงทุกฝ่ายที่ได้รับผลกระทบมาร่วมนิยามปัญหาตั้งแต่ต้น ไม่ใช่แค่ผู้เชี่ยวชาญหรือข้าราชการ</li>
-     <li><strong>ข้อมูลเรียลไทม์ (Real-time data):</strong> ใช้ข้อมูลสด เช่น Sensor เมือง หรือ Social media analytics เพื่อติดตามผลกระทบของนโยบายอย่างต่อเนื่อง</li>
-     <li><strong>ทลายไซโล (Breaking Silos):</strong> กระทรวงต้องทำงานข้ามหน่วยงาน เช่น ปัญหาคนไร้บ้านต้องอาศัยความร่วมมือจากกระทรวงสาธารณสุข, กระทรวงแรงงาน และหน่วยงานท้องถิ่นพร้อมกัน</li>
-     <li><strong>ยอมรับความไม่แน่นอน:</strong> ออกแบบนโยบายแบบ "ลองและเรียนรู้" (Adaptive policy) ไม่ใช่วางแผนสมบูรณ์แบบตั้งแต่ต้น</li>
-   </ul>
-   <blockquote>"ปัญหาใหญ่ทุกปัญหาเป็นอาการของปัญหาที่ใหญ่กว่า และวิธีแก้ไขทุกวิธีก็สร้างปัญหาใหม่เสมอ" — Rittel & Webber (1973)</blockquote>`,
-   concepts:["Wicked Problems","Rittel & Webber","One-shot effort","Breaking Silos","Stakeholders","Real-time data","Uniqueness","Ill-defined"],
-   quiz:[
-     {q:"Wicked Problems ถูกนำเสนอโดยใครและในปีใด?",opts:["Kingdon (1984)","Rittel และ Webber (1973)","Hood (1981)","Douglass North (1990)"],ans:1,exp:"Wicked Problems เป็นแนวคิดของ Rittel และ Webber (1973) เพื่ออธิบายปัญหาทางนโยบายที่ซับซ้อน"},
-     {q:"ลักษณะใดของ Wicked Problems ที่ระบุว่าปัญหาการจราจรอาจเป็นอาการของความหนาแน่นประชากร?",opts:["นิยามไม่ชัดเจน","เป็นอาการของปัญหาอื่น","ไม่มีคำตอบที่สมบูรณ์","ย้อนกลับไม่ได้"],ans:1,exp:"ปัญหา Wicked Problems มักซ่อนอยู่ภายใต้ปัญหาที่ลึกกว่า เช่น การจราจรเป็นอาการของความหนาแน่นประชากร"},
-     {q:"'One-shot effort' ในบริบท Wicked Problems หมายความว่าอย่างไร?",opts:["แก้ได้ในครั้งเดียว","ผลกระทบจากการแก้ไขมักย้อนกลับไม่ได้","ต้องใช้งบประมาณครั้งเดียว","ดำเนินการโดยหน่วยงานเดียว"],ans:1,exp:"One-shot effort หมายความว่าผลกระทบจากการแก้ไขนโยบายมักย้อนกลับไม่ได้"},
-     {q:"แนวทางใดช่วยจัดการ Wicked Problems ได้ดีที่สุด?",opts:["ตัดสินใจโดยผู้เชี่ยวชาญเพียงคนเดียว","การมีส่วนร่วมของพหุภาคีและข้อมูลเรียลไทม์","การออกกฎหมายเพิ่มเติม","การเพิ่มงบประมาณ"],ans:1,exp:"Wicked Problems ต้องการการมีส่วนร่วมของ Stakeholders หลายฝ่ายและการใช้ข้อมูล Real-time"},
-     {q:"Breaking Silos ในการแก้ Wicked Problems หมายถึงอะไร?",opts:["การสร้างแผนกใหม่","การลดจำนวนองค์กรภาครัฐ","การลดการทำงานแบบแยกส่วนและเพิ่มความร่วมมือ","การรวมกระทรวงทั้งหมดเป็นหนึ่ง"],ans:2,exp:"Breaking Silos คือการลดการทำงานแบบแยกส่วนระหว่างหน่วยงาน เพื่อให้เกิดการทำงานร่วมกันได้อย่างมีประสิทธิภาพ"}
-   ]},
-
-  {id:2,num:"บทที่ 3",color:"green",
-   title:"เครื่องมือทางนโยบาย: กรอบแนวคิด NATO",
-   desc:"Christopher Hood (1981) จำแนกเครื่องมือที่รัฐใช้ดำเนินการเป็น 4 ประเภทภายใต้ชื่อย่อ NATO",
-   content:`<p>เมื่อรัฐบาลต้องการแก้ปัญหา มีเครื่องมือหลายประเภทให้เลือกใช้ Christopher Hood (1981) จัดกลุ่มไว้อย่างเป็นระบบภายใต้ชื่อย่อ <strong>NATO</strong> ซึ่งช่วยให้นักนโยบายเลือกเครื่องมือที่เหมาะสมกับบริบทและทรัพยากรที่มี</p>
-   <p><strong>N — Nodality (ข้อมูลและการสื่อสาร)</strong></p>
-   <p>รัฐอยู่ในจุดศูนย์กลางของข้อมูลในสังคม จึงสามารถใช้ข้อมูลเป็นเครื่องมือชี้นำพฤติกรรมได้โดยไม่ต้องบังคับ เช่น แคมเปญ "ฉีดวัคซีนป้องกัน COVID-19" หรือการแสดงคะแนนโภชนาการบนบรรจุภัณฑ์อาหาร — <em>ข้อดี: ต้นทุนต่ำ, ข้อเสีย: ต้องอาศัยความไว้วางใจของประชาชนสูง</em></p>
-   <p><strong>A — Authority (อำนาจและกฎหมาย)</strong></p>
-   <p>การใช้อำนาจรัฐออกกฎ ระเบียบ และบทลงโทษ เช่น กฎหมายบังคับคาดเข็มขัดนิรภัย, ห้ามสูบบุหรี่ในที่สาธารณะ — <em>ข้อดี: บังคับใช้ได้ทันที, ข้อเสีย: หากเข้มงวดเกินไปอาจสูญเสียความชอบธรรม (Legitimacy)</em></p>
-   <p><strong>T — Treasure (เงินและทรัพยากร)</strong></p>
-   <p>การใช้เงินของรัฐสร้างแรงจูงใจหรือลดแรงจูงใจ เช่น เงินอุดหนุนพลังงานแสงอาทิตย์, ภาษีน้ำตาลเพื่อลดการบริโภคน้ำอัดลม, หรือเงินกู้ดอกเบี้ยต่ำสำหรับ SME — <em>ข้อดี: ยืดหยุ่นและให้ทางเลือก, ข้อเสีย: ต้องใช้งบประมาณมาก</em></p>
-   <p><strong>O — Organization (การจัดองค์กร)</strong></p>
-   <p>การสร้างหน่วยงาน โครงสร้าง หรือพันธมิตรใหม่เพื่อขับเคลื่อนนโยบาย เช่น การตั้ง สวทช., Public-Private Partnership (PPP) สร้างรถไฟฟ้า, หรือ Task Force พิเศษรับมือโรคระบาด — <em>ข้อดี: สร้างขีดความสามารถระยะยาว, ข้อเสีย: ใช้เวลาจัดตั้งสูง</em></p>
-   <p><strong>หลักการเลือกใช้เครื่องมือ</strong></p>
-   <p>นโยบายที่ดีมักใช้เครื่องมือหลายประเภทผสมกัน เช่น นโยบายลดฝุ่น PM2.5 อาจใช้ <em>Authority</em> (กำหนดมาตรฐานโรงงาน) + <em>Treasure</em> (ลดภาษีให้รถ EV) + <em>Nodality</em> (แจ้งเตือนค่าฝุ่นรายวัน) + <em>Organization</em> (ตั้งคณะกรรมการแก้ไขปัญหาฝุ่นแห่งชาติ) พร้อมกัน</p>`,
-   concepts:["NATO Model","Nodality","Authority","Treasure","Organization","Nudge","PPP","Policy Instruments","Christopher Hood"],
-   quiz:[
-     {q:"ตัวอักษร 'N' ใน NATO Framework ของ Christopher Hood ย่อมาจากอะไร?",opts:["National","Nodality","Network","Norm"],ans:1,exp:"N ย่อมาจาก Nodality คือการใช้ข้อมูลและการสื่อสารเพื่อชี้นำพฤติกรรม"},
-     {q:"การออกใบอนุญาตประกอบวิชาชีพจัดอยู่ใน NATO ประเภทใด?",opts:["Nodality","Authority","Treasure","Organization"],ans:1,exp:"การออกใบอนุญาตคือการใช้อำนาจตามกฎหมาย จึงจัดเป็น Authority"},
-     {q:"การจัดตั้งพันธมิตรรัฐ-เอกชน (PPP) จัดอยู่ใน NATO ประเภทใด?",opts:["Nodality","Authority","Treasure","Organization"],ans:3,exp:"PPP คือการสร้างหน่วยงานหรือพันธมิตรเพื่อขับเคลื่อนงาน จึงจัดเป็น Organization"},
-     {q:"การให้เงินอุดหนุน (Subsidy) แก่เกษตรกรจัดอยู่ใน NATO ประเภทใด?",opts:["Nodality","Authority","Treasure","Organization"],ans:2,exp:"การใช้เงินสร้างแรงจูงใจ เช่น เงินอุดหนุน จัดเป็น Treasure"},
-     {q:"เครื่องมือ NATO ประเภทใดมีต้นทุนต่ำที่สุดแต่ต้องการความเชื่อมั่น (Trust) สูง?",opts:["Authority","Treasure","Organization","Nodality"],ans:3,exp:"Nodality (การใช้ข้อมูล/การสื่อสาร) มีต้นทุนต่ำแต่ต้องการความเชื่อมั่นจากประชาชนสูง"}
-   ]},
-
-  {id:3,num:"บทที่ 4",color:"purple",
-   title:"เทคโนโลยีและเมืองอัจฉริยะ (Smart Cities)",
-   desc:"ICT เปลี่ยนโฉมการบริหารนโยบายสู่ E-governance ที่เน้นความโปร่งใสและการทำงานร่วมกัน",
-   content:`<p>เทคโนโลยีกำลังเปลี่ยนวิธีที่รัฐบาลทำงาน — จาก <strong>E-Government</strong> (รัฐบาลดิจิทัล) ที่เน้นแค่การนำบริการขึ้น online ไปสู่ <strong>E-Governance</strong> (ธรรมาภิบาลดิจิทัล) ที่เน้นความโปร่งใส การมีส่วนร่วม และการทำงานร่วมกันระหว่างรัฐ เอกชน และประชาชน</p>
-   <p><strong>ประโยชน์ของเทคโนโลยีในการบริหารนโยบาย</strong></p>
-   <ul>
-     <li><strong>Big Data และ AI:</strong> รัฐบาลสิงคโปร์ใช้ข้อมูลประกันสังคมและสุขภาพเพื่อทำนายความต้องการสวัสดิการล่วงหน้า — เรียกว่า <em>Proactive Government</em></li>
-     <li><strong>City Dashboards:</strong> เมืองอย่างลอนดอนและโตเกียวมี Dashboard แสดงสภาพจราจร การใช้พลังงาน และระดับมลพิษแบบเรียลไทม์</li>
-     <li><strong>Digital Modeling:</strong> การจำลองสถานการณ์ด้วยคอมพิวเตอร์ เช่น จำลองการแพร่ระบาดของโรค หรือผลกระทบของน้ำท่วม ก่อนที่จะออกนโยบาย</li>
-     <li><strong>Facial Recognition และ Sensor:</strong> ใช้ในการบังคับใช้กฎหมาย เช่น กล้องจับรถฝ่าไฟแดง หรือระบบตรวจวัดอุณหภูมิในช่วง COVID-19</li>
-   </ul>
-   <p><strong>ความท้าทายที่ตามมา</strong></p>
-   <ul>
-     <li><strong>Cybersecurity:</strong> ยิ่งรัฐเก็บข้อมูลประชาชนมากเท่าไร ความเสี่ยงจาก Hacker ก็สูงขึ้น เช่น กรณีข้อมูลสุขภาพของสิงคโปร์ถูกแฮกในปี 2018</li>
-     <li><strong>Digital Divide (ช่องว่างดิจิทัล):</strong> ผู้สูงอายุ คนในชนบท หรือคนยากจนอาจไม่มีสมาร์ทโฟนและขาดทักษะดิจิทัล — หากรัฐย้ายบริการทั้งหมดไป online จะกีดกันคนกลุ่มนี้</li>
-     <li><strong>จริยธรรมของข้อมูล (Data Ethics):</strong> การใช้ Facial Recognition อาจละเมิดสิทธิความเป็นส่วนตัวและนำไปสู่การเลือกปฏิบัติต่อกลุ่มชาติพันธุ์บางกลุ่ม</li>
-   </ul>
-   <p><strong>กรณีศึกษา: Smart Nation สิงคโปร์</strong></p>
-   <p>สิงคโปร์เป็นตัวอย่างชั้นนำของ Smart City — ตั้งแต่ระบบ e-Payment สำหรับรถโดยสาร ไปจนถึง Sensor ตรวจวัดสุขภาพผู้สูงอายุที่บ้าน อย่างไรก็ตาม ยังต้องเผชิญกับการโต้เถียงเรื่องความเป็นส่วนตัวและการใช้ข้อมูลโดยรัฐ</p>`,
-   concepts:["E-governance","Smart Cities","Big Data","City Dashboards","Digital Divide","Cybersecurity","Facial Recognition","Digital Modeling","Data Ethics"],
-   quiz:[
-     {q:"E-governance แตกต่างจาก E-government อย่างไร?",opts:["ใช้เทคโนโลยีที่ล้ำสมัยกว่า","เน้นความโปร่งใสและการทำงานร่วมกัน ไม่ใช่แค่บริการ","มีค่าใช้จ่ายสูงกว่า","เฉพาะสำหรับรัฐบาลกลาง"],ans:1,exp:"E-governance เน้นความโปร่งใสและการทำงานร่วมกัน (Collaboration) ขณะที่ E-government เน้นเพียงการให้บริการออนไลน์"},
-     {q:"City Dashboards ใช้ทำอะไรในการบริหารเมืองอัจฉริยะ?",opts:["บริหารบุคลากรภาครัฐ","แสดงข้อมูลสถานะเมืองแบบเรียลไทม์","จัดการการเลือกตั้ง","ออกใบอนุญาตธุรกิจ"],ans:1,exp:"City Dashboards แสดงข้อมูลเรียลไทม์ เช่น สภาพจราจร การใช้พลังงาน และอาชญากรรม"},
-     {q:"'Digital Divide' คืออุปสรรคในการพัฒนา Smart Cities เพราะเหตุใด?",opts:["ทำให้ internet ช้าลง","ประชาชนบางกลุ่มขาดทักษะหรืออุปกรณ์ในการเข้าถึงบริการ","ทำให้ค่าไฟฟ้าแพงขึ้น","ลดจำนวนนักพัฒนาซอฟต์แวร์"],ans:1,exp:"Digital Divide คือช่องว่างที่ทำให้ประชาชนบางกลุ่มถูกกีดกันจากบริการรัฐเนื่องจากขาดทักษะหรืออุปกรณ์"},
-     {q:"Big Data ช่วยด้านนโยบายสาธารณะอย่างไร?",opts:["ลดจำนวนข้าราชการ","ช่วยตัดสินใจอย่างแม่นยำและตรวจจับการทุจริต","แทนที่กระบวนการประชาธิปไตย","เพิ่มงบประมาณภาครัฐ"],ans:1,exp:"Big Data ช่วยให้การตัดสินใจเชิงนโยบายแม่นยำขึ้นและสามารถตรวจจับการทุจริตได้"},
-     {q:"ความท้าทายด้านจริยธรรมของข้อมูลในบริบท Smart Cities คืออะไร?",opts:["ค่าใช้จ่ายในการจัดเก็บข้อมูล","การสมดุลระหว่างความปลอดภัยสาธารณะและสิทธิเสรีภาพส่วนบุคคล","ความเร็วของการประมวลผล","การเข้ารหัสข้อมูล"],ans:1,exp:"จริยธรรมของข้อมูลคือการหาความสมดุลระหว่างการใช้ข้อมูลเพื่อความปลอดภัยสาธารณะกับสิทธิเสรีภาพส่วนบุคคล"}
-   ]},
-
-  {id:4,num:"บทที่ 5",color:"yellow",
-   title:"การวิเคราะห์และการประเมินผลนโยบาย",
-   desc:"เครื่องมือวิทยาศาสตร์เพื่อยืนยันความสำเร็จหรือความล้มเหลวของนโยบาย",
-   content:`<p>การออกนโยบายโดยไม่ประเมินผลคือการบินโดยไม่มีเครื่องวัดระดับสูง — อาจไปถึงเป้าหมาย หรืออาจชนภูเขาก็ได้ การวิเคราะห์นโยบายต้องใช้เครื่องมือทางวิทยาศาสตร์เพื่อตอบว่า "นโยบายนี้คุ้มค่าหรือไม่?"</p>
-   <p><strong>Cost-Benefit Analysis (CBA) — วิเคราะห์ความคุ้มค่า</strong></p>
-   <p>แปลงทุกสิ่งเป็นตัวเงินแล้วเปรียบเทียบ ถ้า ผลประโยชน์ &gt; ต้นทุน → ควรทำนโยบายนี้ แต่ต้องระวัง — เงิน 1 บาทวันนี้มีค่ามากกว่าเงิน 1 บาทอีก 10 ปีข้างหน้า จึงต้องใช้ <strong>Net Present Value (NPV)</strong> ปรับมูลค่าให้เทียบกันได้</p>
-   <p><em>ตัวอย่าง:</em> การสร้างรถไฟฟ้าสายใหม่ ต้นทุน 50,000 ล้านบาท แต่ถ้า NPV ของผลประโยชน์จากการลดเวลาเดินทาง ลดอุบัติเหตุ และลดมลพิษใน 30 ปีข้างหน้า = 120,000 ล้านบาท → โครงการนี้คุ้มค่า</p>
-   <p><strong>SWOT Analysis — ประเมินสภาพแวดล้อม</strong></p>
-   <p>วิเคราะห์ 4 มิติ: <strong>S</strong>trengths (จุดแข็งภายใน), <strong>W</strong>eaknesses (จุดอ่อนภายใน), <strong>O</strong>pportunities (โอกาสภายนอก), <strong>T</strong>hreats (อุปสรรคภายนอก) — ช่วยให้เห็นภาพรวมก่อนลงมือ</p>
-   <p><strong>Pareto Efficiency — นโยบายที่ดีที่สุดในอุดมคติ</strong></p>
-   <p>สถานะที่ไม่มีใครแย่ลงเลยเมื่อมีการเปลี่ยนแปลง — "ทุกคนได้ประโยชน์หรืออย่างน้อยก็ไม่เสีย" ในความเป็นจริงหายากมาก แต่ใช้เป็นกรอบอ้างอิงว่านโยบายนั้น "ใครได้-ใครเสีย" บ้าง</p>
-   <p><strong>Regression Analysis — หาความสัมพันธ์ระหว่างตัวแปร</strong></p>
-   <p>ใช้ตรวจสอบว่านโยบายส่งผลจริงหรือไม่ เช่น "ภาษีบุหรี่ที่สูงขึ้นทำให้คนสูบบุหรี่น้อยลงจริงไหม?" — แต่ต้องระวัง <em>Correlation ≠ Causation</em> (ความสัมพันธ์ไม่ได้แปลว่าเป็นเหตุเป็นผลกัน)</p>
-   <blockquote>"ถ้าคุณไม่สามารถวัดได้ คุณก็ไม่สามารถจัดการได้" — Peter Drucker</blockquote>`,
-   concepts:["Cost-Benefit Analysis","CBA","NPV","SWOT Analysis","Pareto Efficiency","Regression Analysis","Evidence-based Policy","Quantitative Analysis"],
-   quiz:[
-     {q:"Cost-Benefit Analysis (CBA) ใช้เปรียบเทียบอะไร?",opts:["จำนวนบุคลากรและงบประมาณ","ต้นทุนและผลประโยชน์ในเชิงตัวเงิน","ความพึงพอใจของประชาชน","จำนวนนโยบายที่ออกใหม่"],ans:1,exp:"CBA เปรียบเทียบต้นทุนและผลประโยชน์ในเชิงตัวเงิน โดยใช้ NPV เพื่อสะท้อนค่าของเงินตามกาลเวลา"},
-     {q:"Pareto Efficiency ในบริบทนโยบายสาธารณะหมายความว่าอะไร?",opts:["ทุกคนได้รับผลประโยชน์เท่ากัน","นโยบายสร้างประโยชน์สูงสุดโดยไม่มีใครต้องเสียประโยชน์","ต้นทุนเป็นศูนย์","รัฐบาลมีกำไรสูงสุด"],ans:1,exp:"Pareto Efficiency คือสถานะที่นโยบายสร้างประโยชน์สูงสุดโดยไม่มีใครต้องเสียประโยชน์"},
-     {q:"Regression Analysis ใช้หาอะไรในการประเมินนโยบาย?",opts:["งบประมาณที่เหมาะสม","ความสัมพันธ์ระหว่างตัวแปรต้นและตัวแปรตาม","จำนวนผู้ได้รับผลกระทบ","ระยะเวลาดำเนินนโยบาย"],ans:1,exp:"Regression Analysis ใช้หาความสัมพันธ์ระหว่างตัวแปร เช่น อัตราสูบบุหรี่ (ตัวแปรต้น) กับอัตรามะเร็งปอด (ตัวแปรตาม)"},
-     {q:"NPV ใน Cost-Benefit Analysis ย่อมาจากอะไร?",opts:["National Policy Value","Net Present Value","New Program Value","Nominal Price Value"],ans:1,exp:"NPV คือ Net Present Value (มูลค่าปัจจุบันสุทธิ) ใช้สะท้อนค่าของเงินตามกาลเวลาใน CBA"},
-     {q:"SWOT Analysis ประเมินสิ่งใดบ้าง?",opts:["ต้นทุน ผลประโยชน์ เวลา และทรัพยากร","จุดแข็ง จุดอ่อน โอกาส และอุปสรรค","ประสิทธิภาพ ประสิทธิผล ความยุติธรรม และประหยัด","ปัจจัยการเมือง เศรษฐกิจ สังคม และเทคโนโลยี"],ans:1,exp:"SWOT วิเคราะห์ Strengths (จุดแข็ง), Weaknesses (จุดอ่อน), Opportunities (โอกาส) และ Threats (อุปสรรค)"}
-   ]},
-
-  {id:5,num:"บทที่ 6",color:"pink",
-   title:"บทบาทของตัวแสดงและสถาบัน",
-   desc:"Policy Entrepreneurs, Policy Window, Lobbying vs. Advocacy และสถาบันนิยม 3 แนวทาง",
-   content:`<p>นโยบายไม่ได้เกิดขึ้นในสุญญากาศ — มันถูกผลักดัน ขัดขวาง หรือเปลี่ยนแปลงโดยตัวแสดงต่าง ๆ ที่มีผลประโยชน์และแรงจูงใจของตัวเอง และถูกกำหนดรูปร่างโดยสถาบันที่สะสมมานานนับสิบปี</p>
-   <p><strong>Policy Entrepreneurs — ผู้ฉวยโอกาสเปลี่ยนนโยบาย</strong></p>
-   <p>บุคคลหรือกลุ่มที่เตรียม "ทางออก" ไว้ล่วงหน้า แล้วรอ "หน้าต่างนโยบาย (Policy Window)" — ช่วงเวลาที่สภาพแวดล้อมทางการเมืองพร้อมรับการเปลี่ยนแปลง เช่น หลังเกิดอุบัติเหตุใหญ่ หรือหลังการเลือกตั้ง เพื่อผลักดันทางออกที่เตรียมไว้เข้าสู่วาระ</p>
-   <p><strong>Lobbying vs. Advocacy — สองวิธีชักจูงนโยบาย</strong></p>
-   <ul>
-     <li><strong>Lobbying:</strong> กลุ่มผลประโยชน์เฉพาะ (เช่น สมาคมบริษัทน้ำมัน, สมาคมธนาคาร) ใช้เงินและความสัมพันธ์กดดันนักการเมืองให้ออกนโยบายที่เอื้อประโยชน์ต่อกลุ่มตัวเอง</li>
-     <li><strong>Advocacy:</strong> กลุ่มที่ขับเคลื่อนด้วยคุณค่าทางสังคม (เช่น Greenpeace, Amnesty International) รณรงค์เพื่อสังคมโดยรวม มักใช้กลยุทธ์ Media และ Social Media</li>
-   </ul>
-   <p><strong>สถาบันนิยม 3 แนวทาง — ทำไมนโยบายเปลี่ยนยาก</strong></p>
-   <ul>
-     <li><strong>Historical Institutionalism (Path Dependency):</strong> การตัดสินใจในอดีตสร้าง "เส้นทาง" ที่ยากจะเบี่ยงออก เช่น ประเทศที่ใช้รถขับเคลื่อนซ้ายมือมาตลอด แม้จะไม่มีเหตุผลทางเทคนิค แต่ต้นทุนในการเปลี่ยนก็สูงจนไม่คุ้ม</li>
-     <li><strong>Sociological Institutionalism (บรรทัดฐานและวัฒนธรรม):</strong> พฤติกรรมของข้าราชการถูกหล่อหลอมโดยค่านิยมและบรรทัดฐานขององค์กร เช่น วัฒนธรรม "ไม่กล้าขัดผู้ใหญ่" ทำให้นโยบายที่ผิดพลาดยังคงดำเนินต่อไป</li>
-     <li><strong>Rational Choice Institutionalism (การลดต้นทุนธุรกรรม):</strong> สถาบันเกิดขึ้นเพราะคนต้องการลดความไม่แน่นอนและต้นทุนในการทำธุรกรรม เช่น กฎหมายสัญญาช่วยให้คู่ค้าไว้วางใจกัน</li>
-   </ul>
-   <blockquote>"สถาบันคือ 'กฎกติกาของเกม' ในสังคม... เป็นข้อจำกัดที่มนุษย์สร้างขึ้นเพื่อหล่อหลอมปฏิสัมพันธ์ระหว่างมนุษย์" — Douglass North (1990)</blockquote>`,
-   concepts:["Policy Entrepreneurs","Policy Window","Lobbying","Advocacy","Historical Institutionalism","Sociological Institutionalism","Rational Choice","Path Dependency","Transaction Costs"],
-   quiz:[
-     {q:"Policy Entrepreneurs คือใคร?",opts:["นักธุรกิจที่เข้าสู่การเมือง","บุคคลที่คอยฉวย Policy Window เพื่อผลักดันประเด็นเข้าสู่วาระรัฐ","ที่ปรึกษากฎหมายของรัฐ","นักวิชาการด้านนโยบาย"],ans:1,exp:"Policy Entrepreneurs คือบุคคลที่รอคอยและฉวยโอกาสใน Policy Window เพื่อผลักดันทางเลือกนโยบายที่เตรียมไว้"},
-     {q:"ความแตกต่างหลักระหว่าง Lobbying และ Advocacy คืออะไร?",opts:["Lobbying ถูกกฎหมาย Advocacy ผิดกฎหมาย","Lobbying เน้นผลประโยชน์เฉพาะกลุ่ม Advocacy ขับเคลื่อนด้วยคุณค่าทางสังคม","Lobbying ทำโดยภาคเอกชน Advocacy ทำโดยรัฐ","ไม่มีความแตกต่าง"],ans:1,exp:"Lobbying มุ่งผลประโยชน์กลุ่มเฉพาะ ขณะที่ Advocacy ขับเคลื่อนด้วยคุณค่าทางสังคม"},
-     {q:"Historical Institutionalism อธิบายว่าอะไรกำหนดทิศทางนโยบายในปัจจุบัน?",opts:["งบประมาณ","ประวัติศาสตร์และ Path Dependency","ผู้นำปัจจุบัน","เทคโนโลยีใหม่"],ans:1,exp:"Historical Institutionalism เน้นว่าประวัติศาสตร์และ Path Dependency กำหนดทิศทางนโยบาย"},
-     {q:"Rational Choice Institutionalism มองว่าบุคคลทำตามอะไร?",opts:["บรรทัดฐานทางสังคม","ผลประโยชน์ส่วนตนเพื่อลด Transaction Costs","คำสั่งของผู้นำ","ประวัติศาสตร์และวัฒนธรรม"],ans:1,exp:"Rational Choice Institutionalism มองว่าบุคคลทำตามผลประโยชน์ส่วนตนและสถาบันช่วยลด Transaction Costs"},
-     {q:"คำพูดของ Douglass North (1990) นิยามสถาบันว่าอย่างไร?",opts:["เครื่องมือสร้างรายได้ของรัฐ","กฎกติกาของเกมในสังคม — ข้อจำกัดที่มนุษย์สร้างขึ้น","ระบบราชการที่ซับซ้อน","กระบวนการเลือกตั้ง"],ans:1,exp:"North นิยามสถาบันว่าคือ 'กฎกติกาของเกม' ในสังคม — ข้อจำกัดที่มนุษย์สร้างขึ้นเพื่อหล่อหลอมปฏิสัมพันธ์"}
-   ]}
-];
-
-/* ─── STATE ─── */
-const done = new Set();
-let currentId = 0;
-let quizIdx = 0;
-let quizScore = 0;
-
-/* ─── COLORS ─── */
-const COLORS = {
-  teal:  {bg:"#b2e8d8", num:"#2d7a60",  title:"#1a4d3e", desc:"#3d7a68"},
-  blue:  {bg:"#b8d4f8", num:"#2a5298",  title:"#1a3566", desc:"#3a5c8a"},
-  pink:  {bg:"#f7c5de", num:"#a0326a",  title:"#6b1f45", desc:"#a04070"},
-  green: {bg:"#c3ecd4", num:"#2d7a50",  title:"#1a4d32", desc:"#3d7a58"},
-  yellow:{bg:"#fde8b0", num:"#a06010",  title:"#6b3d0a", desc:"#a07030"},
-  purple:{bg:"#dac8f5", num:"#6a32b0",  title:"#3d1a7a", desc:"#6a44a0"},
-};
-
-/* ─── SVG ILLUSTRATIONS (minimal line-art, viewBox 0 0 120 90) ─── */
-const SVGS = {
-  0: `<svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="10" y1="80" x2="110" y2="80"/>
-    <rect x="20" y="50" width="14" height="30"/>
-    <rect x="40" y="38" width="14" height="42"/>
-    <rect x="60" y="28" width="14" height="52"/>
-    <rect x="80" y="42" width="14" height="38"/>
-    <polyline points="20,50 47,38 67,28 87,42"/>
-    <circle cx="20" cy="50" r="2.5" fill="currentColor" stroke="none"/>
-    <circle cx="47" cy="38" r="2.5" fill="currentColor" stroke="none"/>
-    <circle cx="67" cy="28" r="2.5" fill="currentColor" stroke="none"/>
-    <circle cx="87" cy="42" r="2.5" fill="currentColor" stroke="none"/>
-  </svg>`,
-  1: `<svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M30 20 Q70 10 80 40 Q90 65 60 70 Q35 75 30 55 Q25 35 55 32 Q75 30 72 52 Q70 65 55 62"/>
-    <circle cx="30" cy="20" r="3" fill="currentColor" stroke="none"/>
-    <circle cx="55" cy="62" r="3" fill="currentColor" stroke="none"/>
-  </svg>`,
-  2: `<svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="60" cy="42" r="18"/>
-    <circle cx="60" cy="42" r="6"/>
-    <line x1="60" y1="18" x2="60" y2="10"/>
-    <line x1="60" y1="66" x2="60" y2="74"/>
-    <line x1="36" y1="42" x2="28" y2="42"/>
-    <line x1="84" y1="42" x2="92" y2="42"/>
-    <line x1="43.5" y1="25.5" x2="38" y2="20"/>
-    <line x1="76.5" y1="58.5" x2="82" y2="64"/>
-    <line x1="76.5" y1="25.5" x2="82" y2="20"/>
-    <line x1="43.5" y1="58.5" x2="38" y2="64"/>
-    <path d="M18 72 L24 60 L30 72" stroke-width="1.4"/>
-    <line x1="20" y1="68" x2="28" y2="68"/>
-  </svg>`,
-  3: `<svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <line x1="10" y1="80" x2="110" y2="80"/>
-    <rect x="14" y="55" width="16" height="25"/>
-    <rect x="36" y="42" width="14" height="38"/>
-    <rect x="56" y="32" width="18" height="48"/>
-    <rect x="80" y="50" width="16" height="30"/>
-    <path d="M72 18 Q80 10 88 18" stroke-width="1.4"/>
-    <path d="M68 24 Q80 13 92 24" stroke-width="1.4"/>
-    <circle cx="80" cy="30" r="2.5" fill="currentColor" stroke="none"/>
-    <line x1="80" y1="32" x2="80" y2="50"/>
-  </svg>`,
-  4: `<svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="48" cy="42" r="22"/>
-    <circle cx="48" cy="42" r="14"/>
-    <line x1="64" y1="58" x2="78" y2="72"/>
-    <line x1="78" y1="68" x2="84" y2="74" stroke-width="3.5"/>
-    <line x1="34" y1="42" x2="62" y2="42" stroke-width="1.2"/>
-    <line x1="48" y1="28" x2="48" y2="56" stroke-width="1.2"/>
-    <polyline points="38,52 45,45 52,49 59,38" stroke-width="1.4"/>
-  </svg>`,
-  5: `<svg viewBox="0 0 120 90" fill="none" xmlns="http://www.w3.org/2000/svg" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="60" cy="22" r="9"/>
-    <circle cx="25" cy="62" r="8"/>
-    <circle cx="95" cy="62" r="8"/>
-    <circle cx="60" cy="72" r="8"/>
-    <line x1="60" y1="31" x2="30" y2="55"/>
-    <line x1="60" y1="31" x2="90" y2="55"/>
-    <line x1="60" y1="31" x2="60" y2="64"/>
-    <line x1="33" y1="66" x2="52" y2="70"/>
-    <line x1="87" y1="66" x2="68" y2="70"/>
-  </svg>`,
-};
-
-/* ─── STATS ─── */
-function upStats(){
-  const n = done.size, total = L.length, pct = Math.round(n/total*100);
-  document.getElementById('s-done').textContent = n;
-  document.getElementById('s-left').textContent = total - n;
-  document.getElementById('pct').textContent = pct + '%';
-  document.getElementById('pbar').style.width = pct + '%';
-}
-
-/* ─── HOME ─── */
-function showHome(){
-  setView('home');
-    const grid = document.getElementById('grid');
-  grid.innerHTML = '';
-  L.forEach((lesson) => {
-    const c = COLORS[lesson.color] || COLORS.blue;
-    const isDone = done.has(lesson.id);
-    const card = document.createElement('div');
-    card.className = 'card' + (isDone ? ' done-card' : '');
-    card.onclick = () => showContent(lesson.id);
-
-    let badge = isDone ? `<span class="card-badge badge-done2">✓ เสร็จแล้ว</span>` : ``;
-
-    card.style.background = c.bg;
-    card.style.borderColor = 'transparent';
-    card.innerHTML = `
-      <div class="card-num" style="color:${c.num}">${lesson.num}</div>
-      <div class="card-title" style="color:${c.title}">${lesson.title}</div>
-      <div class="card-desc" style="color:${c.desc}">${lesson.desc}</div>
-      <div class="card-illus" style="color:${c.num}">${SVGS[lesson.id]||''}</div>
-      <div class="card-footer">
-        ${badge}
-        <div class="card-arrow" style="margin-left:auto;background:rgba(0,0,0,.08);color:${c.title}">→</div>
-      </div>`;
-    grid.appendChild(card);
-  });
-  upStats();
-}
-
-/* ─── CONTENT ─── */
-function showContent(id){
-  currentId = id;
-  const lesson = L.find(l => l.id === id);
-  if(!lesson) return;
-  setView('content');
-
-  document.getElementById('ct-title').textContent = lesson.title;
-  document.getElementById('ct-num').textContent = lesson.num + ' · ' + lesson.desc;
-  document.getElementById('ct-body').innerHTML = lesson.content;
-  document.getElementById('ct-tags').innerHTML = lesson.concepts.map(c=>`<span class="ctag">${c}</span>`).join('');
-
-  const doneBtn = document.getElementById('ct-done-btn');
-  if(done.has(id)){
-    doneBtn.textContent = '✓ เสร็จแล้ว';
-    doneBtn.classList.add('active');
-  } else {
-    doneBtn.textContent = '✓ เสร็จแล้ว';
-    doneBtn.classList.remove('active');
-  }
-}
-
-function markDone(){
-  done.add(currentId);
-  upStats();
-  document.getElementById('ct-done-btn').classList.add('active');
-  showHome();
-}
-
-/* ─── QUIZ ─── */
-function startQuiz(){
-  const lesson = L.find(l => l.id === currentId);
-  quizIdx = 0;
-  quizScore = 0;
-  setView('quiz');
-  document.getElementById('qv-title').textContent = lesson.title;
-  document.getElementById('qv-num').textContent = lesson.num + ' · ควิชท้ายบท';
-  renderQuestion();
-}
-
-function renderQuestion(){
-  const lesson = L.find(l => l.id === currentId);
-  const total = lesson.quiz.length;
-  document.getElementById('qprog-text').textContent = quizIdx + ' / ' + total;
-  document.getElementById('qpbar').style.width = (quizIdx / total * 100) + '%';
-
-  if(quizIdx >= total){
-    showQuizDone(lesson);
-    return;
-  }
-  const q = lesson.quiz[quizIdx];
-  const area = document.getElementById('quiz-area');
-  area.innerHTML = `
-    <div class="quiz-card">
-      <div class="qnum">ข้อที่ ${quizIdx + 1} จาก ${total}</div>
-      <div class="qtext">${q.q}</div>
-      <div class="qopts">
-        ${q.opts.map((o,i)=>`
-        <button class="qopt" id="qo-${i}" onclick="answerQ(${i},${q.ans})">
-          <span class="qoi">${String.fromCharCode(65+i)}</span>${o}
-        </button>`).join('')}
-      </div>
-      <div class="qexp" id="qexp">💡 ${q.exp}</div>
-    </div>
-    <div class="quiz-nav">
-      <button class="btn-back2" onclick="showContent(currentId)">← กลับเนื้อหา</button>
-      <button class="btn-next" id="btn-next" onclick="nextQ()" style="display:none">ถัดไป →</button>
-    </div>`;
-}
-
-function answerQ(sel, correct){
-  const opts = document.querySelectorAll('.qopt');
-  if([...opts].some(o=>o.classList.contains('correct')||o.classList.contains('wrong'))) return;
-  opts.forEach((o,i)=>{
-    o.classList.add('disabled');
-    if(i===correct) o.classList.add('correct');
-    else if(i===sel) o.classList.add('wrong');
-    o.querySelector('.qoi').textContent = i===correct?'✓':i===sel?'✗':String.fromCharCode(65+i);
-  });
-  if(sel===correct) quizScore++;
-  document.getElementById('qexp').classList.add('show');
-  document.getElementById('btn-next').style.display = 'block';
-}
-
-function nextQ(){
-  quizIdx++;
-  renderQuestion();
-}
-
-function showQuizDone(lesson){
-  const total = lesson.quiz.length;
-  const pct = Math.round(quizScore/total*100);
-  const msg = pct===100 ? '🎉 เยี่ยมมาก! ตอบถูกทุกข้อ' : pct>=80 ? '👏 ดีมาก! เกือบครบ' : pct>=60 ? '📚 ผ่านได้ ลองทำใหม่อีกครั้ง' : '💪 ลองอ่านเนื้อหาแล้วทำใหม่นะ';
-  document.getElementById('quiz-area').innerHTML = `
-    <div class="quiz-done">
-      <div class="score">${quizScore}/${total}</div>
-      <div class="score-label">คะแนนที่ได้</div>
-      <div class="score-msg">${msg}</div>
-      <div class="quiz-done-btns">
-        <button class="btn-retry" onclick="startQuiz()">🔄 ทำใหม่</button>
-        <button class="btn-home2" onclick="done.add(currentId);upStats();showHome()">✓ เสร็จแล้ว กลับหน้าหลัก</button>
-      </div>
-    </div>`;
-}
-
-/* ─── UTIL ─── */
-function setView(name){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.getElementById('view-'+name).classList.add('active');
-  const hw = document.getElementById('hero-wrap');
-  if(hw) hw.style.display = name==='home' ? 'block' : 'none';
+function showWeek(id){
+  document.getElementById('welcome').style.display='none';
+  document.querySelectorAll('.week-sec').forEach(s=>s.style.display='none');
+  document.querySelectorAll('.week-item').forEach(i=>i.classList.remove('active'));
+  const sec=document.getElementById(id);
+  if(sec)sec.style.display='block';
+  const si=document.getElementById('si-'+id);
+  if(si){si.classList.add('active','visited');}
+  visited.add(id);
+  localStorage.setItem('pp_v',JSON.stringify([...visited]));
+  updatePB();
+  document.getElementById('main').scrollTo(0,0);
   window.scrollTo(0,0);
+  document.querySelector('.sidebar')?.classList.remove('open');
 }
-
-/* ─── INIT ─── */
-showHome();
+function updatePB(){
+  document.getElementById('pb').style.width=Math.round(visited.size/35*100)+'%';
+}
+function onChoose(wid,qi,oi,correct){
+  const opts=document.querySelectorAll(`input[name="qq${wid}_${qi}"]`);
+  opts.forEach(o=>{o.parentElement.classList.remove('correct','wrong');});
+  const cl=document.querySelector(`#opt-${wid}-${qi}-${correct}`);
+  if(cl)cl.classList.add('correct');
+  if(oi!==correct){
+    const wl=document.querySelector(`#opt-${wid}-${qi}-${oi}`);
+    if(wl)wl.classList.add('wrong');
+  }
+  opts.forEach(o=>{o.parentElement.classList.add('locked');o.disabled=true;});
+}
+function submitQuiz(wid){
+  const ans=QA[wid]; if(!ans)return;
+  let ok=0;
+  ans.forEach((a,qi)=>{
+    const sel=document.querySelector(`input[name="qq${wid}_${qi}"]:checked`);
+    const cl=document.querySelector(`#opt-${wid}-${qi}-${a}`);
+    if(cl)cl.classList.add('correct');
+    if(sel&&parseInt(sel.value)!==a)sel.parentElement.classList.add('wrong');
+    document.querySelectorAll(`input[name="qq${wid}_${qi}"]`).forEach(o=>{o.disabled=true;o.parentElement.classList.add('locked');});
+    if(sel&&parseInt(sel.value)===a)ok++;
+  });
+  const pct=Math.round(ok/ans.length*100);
+  const r=document.getElementById('qr-'+wid);
+  r.classList.remove('hidden','pass','fail');
+  if(pct>=60){r.textContent=`✅ ผ่าน! ตอบถูก ${ok}/${ans.length} ข้อ (${pct}%)`;r.classList.add('pass');}
+  else{r.textContent=`❌ ยังไม่ผ่าน ตอบถูก ${ok}/${ans.length} ข้อ (${pct}%) — ลองทบทวนแล้วทำใหม่`;r.classList.add('fail');}
+  scores[wid]=pct; localStorage.setItem('pp_s',JSON.stringify(scores));
+}
+function resetQuiz(wid){
+  const ans=QA[wid]; if(!ans)return;
+  ans.forEach((_,qi)=>{
+    document.querySelectorAll(`input[name="qq${wid}_${qi}"]`).forEach(o=>{
+      o.checked=false;o.disabled=false;o.parentElement.classList.remove('correct','wrong','locked');
+    });
+  });
+  const r=document.getElementById('qr-'+wid); if(r)r.classList.add('hidden');
+}
+visited.forEach(id=>{const si=document.getElementById('si-'+id);if(si)si.classList.add('visited');});
+updatePB();
 </script>
-
-<!-- วิดีโอแนะนำ -->
-<div id="view-home-video" style="display:none"></div>
-<script>
-(function(){
-  var homeView = document.getElementById('view-home');
-  var videoDiv = document.createElement('div');
-  videoDiv.style.cssText = 'max-width:900px;margin:2rem 0 0';
-  videoDiv.innerHTML = '<div style="font-size:.72rem;font-weight:700;color:#1a9e6e;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.6rem">วิดีโอแนะนำ</div><div style="position:relative;padding-bottom:56.25%;height:0;border-radius:14px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.1)"><iframe src="https://www.youtube.com/embed/Jv0uo7LSIlY" style="position:absolute;top:0;left:0;width:100%;height:100%;border:0" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>';
-  homeView.appendChild(videoDiv);
-})();
-</script>
-
-<footer style="text-align:center;padding:1.5rem;font-size:.72rem;color:#9ca3af;border-top:1px solid #e5e7eb;margin-top:2rem">
-  🔒 For Internal Use Only · ห้ามเผยแพร่ภายนอกองค์กร
-</footer>
 </body>
 </html>
